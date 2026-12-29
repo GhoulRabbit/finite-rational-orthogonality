@@ -1,0 +1,1793 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Finite orthogonality graphs and transfer for systems of bilinear equations},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\frob}{\mathrm{F}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ahat}{\widehat{\Z}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Finite orthogonality graphs and transfer\\ for systems of bilinear equations\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove a finite rational transfer theorem for arbitrary systems of rational
+linear conditions on $XY^{\tr}$, where $X,Y$ have $k$ rows and
+$\ell>4k$ columns. The column threshold is independent of the
+number of equations. For $k$-planes in $\R^\ell$ the supremal
+invariant measure of a measurable family with no two orthogonal
+members equals the infimum of the independence ratios of finite
+sets of distinct rational planes. The corresponding ordinary and almost
+everywhere measurable chromatic numbers agree. For lines this
+includes dimensions five and six. The proof uses a lattice
+count with a sharp tail exponent, finite Fourier transforms on
+isotropic frames and an operator estimate for the product over
+large primes. The latter permits transfer in cases where the sum of the
+individual frequency operator norms diverges. We also improve
+the exponent obtained from the signed translations of Korsky
+for finite diameter graphs.
+
+\section{Finite and measurable orthogonality}
+
+Let $\mathcal G_{k,\ell}$ be the Grassmannian of $k$-dimensional
+linear subspaces of $\R^\ell$ with its rotation-invariant probability.
+Join two planes if every vector of one is perpendicular to every
+vector of the other. Denote by $\alpha_{k,\ell}$ the supremal
+measure of a measurable set with no such pair. For a finite nonempty
+set $V$ of planes let $i(V)$ be the largest size of an independent
+subset and $\chi(V)$ the ordinary chromatic number. Write
+$\chi_{\mathrm{ae}}$ for the least number of measurable independent
+sets covering a set of full measure. This number is finite because
+each plane has an independent open neighborhood and the Grassmannian
+is compact.
+
+\begin{theorem}\label{grass}
+If $\ell>4k$, then
+\[
+     \alpha_{k,\ell}=\inf_V\frac{i(V)}{|V|},
+      \qquad
+     \chi_{\mathrm{ae}}(\mathcal G_{k,\ell})=\sup_V\chi(V).
+\]
+By the de Bruijn--Erd\H{o}s compactness theorem, the supremum on
+the right is also the ordinary chromatic number of the full graph.
+Indeed the edge conditions on the product of finite color sets
+are closed, and finite colorability gives the finite intersection
+property. The sets $V$ consist of distinct planes, with no weights.
+In both formulas they may be restricted to
+planes spanned by rational vectors.
+\end{theorem}
+
+A random common rotation gives the easy directions. The expected
+proportion landing in a fixed measurable independent set is its
+measure. A finite configuration misses any given null set after
+almost every rotation. In the other direction there is a genuine
+difficulty even for lines. Small perturbations of a finite set
+typically remove every orthogonality, and congruence classes on a
+fine integer grid can constrain the pairs at all real scales.
+
+For $k=1$, $\alpha_{1,\ell}$ is Witsenhausen's parameter on the
+sphere. An independent set can be made antipodally symmetric by
+taking its union with its negative. The double-cap theorem of
+Ibiapina, Gomes, Pio, Belo and Ferreira \cite{IGPBF} gives its
+value. With $B_x(a,b)=\int_0^x u^{a-1}(1-u)^{b-1}\,du$ we obtain
+\begin{corollary}\label{lines}
+For $\ell\ge5$ the infimum of $i(V)/|V|$ over finite sets of
+real lines in $\R^\ell$ is
+\[
+        \frac{B_{1/2}((\ell-1)/2,1/2)}{B_1((\ell-1)/2,1/2)}.
+\]
+In dimension five it is $1-5/(4\sqrt 2)$, and in dimension six
+it is $1/2-4/(3\pi)$. Rational lines give the same infimum in every dimension covered here.
+In particular, some finite configurations of rational lines require
+at least nine colors in dimension five and at least fourteen in
+dimension six.
+\end{corollary}
+\begin{proof}
+The measure of the double cap $|x_1|>1/\sqrt2$ on the unit sphere
+is the probability that $1-x_1^2<1/2$. The latter variable has
+the beta distribution with parameters $(\ell-1)/2,1/2$, by
+normalizing independent Gaussian coordinates. For $\ell=5$ use
+the density $3(1-t^2)/4$ of $x_1$ on $[-1,1]$. For $\ell=6$
+integrate $\sin^4\theta$ from $0$ to $\pi/4$ and divide by its
+integral from $0$ to $\pi/2$. For the coloring bounds take the
+ceilings of the reciprocal infima, since each color class is independent.
+\end{proof}
+
+Davies \cite{Davies} proved a finite-to-measurable comparison for
+Euclidean distance graphs. For orthogonality, Kolpakov
+\cite[Theorem~3 and Corollary~13]{KolReal} proved the independence
+ratio and chromatic comparisons for rational lines in dimensions
+at least seven. His
+matrix theorem \cite[Theorem~1]{KolMatrix} is the closest
+predecessor of the general transfer theorem below. For $h$ rational
+equations it assumes
+\[
+       \ell\ge7k,\qquad \ell>4h,\qquad
+                          \ell>2k+2h+2.
+\]
+For the Grassmannian all $k^2$ scalar pairings must vanish.
+The improvement from a quadratic to a linear column requirement
+allows a fixed ratio $\ell/k>4$ as $k$ tends to infinity.
+
+\subsection{Transfer for matrices}
+
+Write $\mathcal X(S)=S^{k\times\ell}$ for the matrices over $S$.
+Fix a rational subspace $E$ of $k\times k$ matrices of dimension
+$h\ge1$, and choose a $\Z$-basis $A_1,\ldots,A_h$ of its integral
+points. Write
+\[
+ B(X,Y)_i=\pair{A_i}{XY^{\tr}},\quad
+ \pair S V=\operatorname{tr}(S^{\tr}V),\quad
+ T(t)=\sum_i t_i A_i .
+\]
+An independent set contains no ordered pair with $B=0$,
+including equal arguments. The lattice $E\cap\Z^{k\times k}$
+is saturated. Indeed, if an integer multiple of an integer
+matrix belongs to $E$ and the multiplier is nonzero, then the
+matrix belongs to $E$. Its quotient in the ambient lattice is
+therefore free, so the basis extends to an integral basis of
+the whole matrix lattice. In particular $T$ has an integral
+linear left inverse, also modulo every positive integer.
+
+Let $\gamma$ be standard Gaussian probability on $\mathcal X(\R)$.
+For an open set $\U$ of full row rank matrices with null boundary,
+let $\alpha(\U)$ be the supremum of $\gamma(A)$ for measurable
+independent $A\subset\U$. The following assertion specifies the
+grids constructed in Sections~\ref{sec:arcs} and \ref{sec:finish}.
+\begin{theorem}\label{transfer}
+For $\ell>4k$ there are discrete Gaussian samples $P_{j,R}$
+depending only on $k,\ell$ and positive integers $j,R$, such that
+the supremal mass $\alpha_{j,R}(\U)$ of an independent subset
+of the sample in $\U$ satisfies
+\[
+ \lim_{j\to\infty}\limsup_{R\to\infty}\alpha_{j,R}(\U)
+ =\lim_{j\to\infty}\liminf_{R\to\infty}\alpha_{j,R}(\U)
+ =\alpha(\U).
+\]
+The samples have locally finite support in $\mathcal X(\Q)$. On bounded $\U$ the assertion also
+holds for uniform probability on the sample points in $\U$ and
+normalized Lebesgue measure there, when $\U$ is nonempty.
+\end{theorem}
+
+We normalize the Gaussian sample before restriction to $\U$.
+For each fixed $j$ it tends weakly to $\gamma$ as $R$ grows.
+A nonnegative bounded continuous weight on a bounded region may also be
+used in the uniform assertion, normalizing both sides by their
+total weight when the limiting weight is positive. The proof
+transfers finitely many color classes simultaneously.
+
+\subsection{The arithmetic obstruction and its removal}
+
+For the dot product, integer vectors congruent to the first
+coordinate vector modulo two have odd mutual inner products.
+Their positive density persists at every real mesh size.
+Following the two-limit strategy of \cite{KolMatrix}, we keep the
+residues as additional coordinates. At odd primes we choose local frames whose rows are mutually
+perpendicular including self-pairings. At two we use a sequence of
+frames tending to such a frame. We approximate these choices first
+at fixed congruence levels. The limit
+over real grid sizes records the exact equations via Fourier
+inversion. The second limit increases the congruence level.
+
+Three features allow the smaller number of columns. First, a
+lattice in dimension $2k$ records the resonances of all the
+equations at once. A tail bound on the space of lattices gives
+precisely the moment range needed here. Second, after diagonalizing
+a local character, the cost of observing the $i$th row is governed
+by its $i$ Gram conditions. An operator norm bound then works
+even for characters with very unequal elementary divisors.
+Third, the absolute bounds at one prime can be as large as
+$O(p^{-1/2})$ after summing its nonzero frequencies. We normalize
+the local incidences to have constant marginals and use the
+orthogonal splitting into constants and mean-zero functions.
+The error over all large primes is then controlled by the largest
+individual error.
+
+A separate phenomenon occurs at two. The five-dimensional dot
+product over $\Q_2$ has isotropic lines but no totally isotropic
+two-plane. Indeed the four-square form is anisotropic, as one
+sees by reducing a primitive solution modulo eight. Any two-plane
+meets the four-coordinate subspace nontrivially. Thus pairs of
+orthogonal isotropic lines in five variables are forced to coincide,
+where the incidence is singular. We vary the integral Gram matrix
+on one side before passing both sides to their common limit. A
+finite mixture of the resulting residue classes will suffice. We
+use compactness to choose the mixture, then realize it with equal
+weights by selecting higher digits.
+
+Section~\ref{sec:finish} proves the transfer and Grassmannian
+theorems. Section~\ref{sec:diam} applies them to diameter graphs.
+
+\section{A lattice moment estimate}\label{sec:lattice}
+
+We use $\T=\R/\Z$ and $e(t)=\exp(2\pi i t)$. All implicit constants
+from now on may depend on the fixed $k,\ell$ and the integral forms.
+The limits in the transfer theorem are taken in each fixed dimension.
+
+For $S\in\T^{k\times k}$ define
+\[
+ F_R(S)=R^{-k}\#\{u\in\Z^k:\ |u|_\infty\le R,\ 
+                    \|Su\|_{\T,\infty}\le R^{-1}\}.
+\]
+The norm on the right is the largest distance of a coordinate to an
+integer. We take $R\ge 5$. The count before normalization is the
+number of points of the lattice
+\[
+ \Gamma_S=\{(u/R,R(Su-v)):u\in\Z^k,\ v\in\Z^k\}
+\]
+in the unit cube for the supremum norm. We may use any lift of $S$.
+For a symmetric convex body $K$ in dimension $d$ and any lattice
+$\Gamma$, a translate of $aK$ for $a\ge1$ contains at most
+$(2a+1)^d\#(\Gamma\cap K)$ lattice points. Indeed take a maximal
+collection of points separated by more than one in the norm with unit
+ball $K$ and compare volumes of the translates of $K/2$.
+In particular we may enlarge a box by any bounded factor at constant
+cost.
+
+\begin{lemma}\label{haar}
+For Haar measure on the space of unimodular lattices in dimension
+$d\ge2$ and a fixed bounded box $K$, we have
+\[
+              \mathrm{meas}\{\Gamma:\#(\Gamma\cap K)>H\}
+                        \ll_{K,d} H^{-d}\qquad(H\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+We give a reduction argument to retain the endpoint power.
+Represent the lattice by the columns of $o a n$, with $o$ orthogonal
+of determinant one, $a$ positive diagonal of determinant one and $n$
+upper unitriangular. One can take $|n_{ij}|\le1/2$ for $i<j$ and
+$a_{i+1}\ge(\sqrt3/2)a_i$. Indeed choose a shortest nonzero vector,
+then a shortest nonzero vector of the projected lattice in its
+orthogonal complement, and continue. A shortest vector is primitive
+and extends to a basis, so each projected lattice is discrete.
+Reduce the coefficients of each lift starting at the last earlier
+basis vector. In the projection where the $i$th vector was shortest
+the next reduced lift has squared length at most
+$a_{i+1}^2+a_i^2/4$ and at least $a_i^2$. Change the last sign if
+needed.
+
+Set $s_i=\log(a_{i+1}/a_i)$ for $1\le i<d$. In these coordinates
+Haar measure is, up to a constant,
+\[
+              \exp\!\left(-\sum_{i=1}^{d-1}i(d-i)s_i\right)
+                         \,do\,dn\,\prod_{i=1}^{d-1}ds_i .
+\]
+For instance, on all real invertible matrices of positive determinant
+multiply entrywise Lebesgue measure by $\det(g)^{-d}$.
+Successive polar coordinates for the orthogonal projections of
+the columns give the factor $\prod_i a_i^{d-i}$, and writing the
+upper entries as $a_i n_{ij}$ gives another such factor. Passing
+to logarithmic diagonal coordinates gives
+$\prod_{i<j}(a_i/a_j)$. Splitting off the common scalar gives the
+displayed formula on determinant one. The reduced region covers
+the quotient, so integration over it bounds integration on the
+quotient from above, with the induced normalization. Its volume
+is finite since all $s_i$ are bounded below.
+
+Count the possible integer coefficients of a vector in the box
+starting from the last coordinate in this basis. There are at
+most $1+C_K/a_i$ choices at each step. Since $a_j\gg_d a_i$
+when $j>i$, their product is at most a constant times
+$\max_{0\le r\le d}(a_1\cdots a_r)^{-1}$. For $0<r<d$,
+\[
+  \log (a_1\cdots a_r)^{-1}
+      =\sum_{i=1}^{d-1}
+          \frac{\min(i,r)(d-\max(i,r))}{d}\,s_i.
+\]
+The coefficient at $i=r$ is $r(d-r)/d$ and at every other
+$i$ it is strictly less than $i(d-i)/d$. For the region where
+the displayed sum exceeds $\log H-O(1)$, integrate first in
+$s_r$ from the lower limit given by that constraint, even if
+it is below the reduction bound. This gives $O(H^{-d})$ times
+a product of integrable decreasing exponentials in the other
+variables. The cases $r=0,d$ contribute only for bounded $H$.
+\end{proof}
+
+\begin{lemma}\label{moment}
+For every real $m>2k$,
+\[
+ \int_{\T^{k\times k}} F_R(S)^m\,dS\ll_m R^{-2k^2},
+ \qquad
+ \int_{\T^h}F_R(T(t))^m\,dt\ll_m R^{-2h}.
+\]
+\end{lemma}
+\begin{proof}
+Lift $S$ to the unit box and write
+\[
+   a_R=\begin{pmatrix}R^{-1}I&0\\0&RI\end{pmatrix},\qquad
+   u_S=\begin{pmatrix}I&0\\S&I\end{pmatrix}.
+\]
+Then $\Gamma_S=a_R u_S\Z^{2k}$. Let $p$ vary in a fixed small
+relatively compact neighborhood of the identity in the group of
+block upper triangular matrices of determinant one, with a smooth
+compactly supported probability density. The distribution of
+$p u_S$ has bounded density of compact support in
+$\mathrm{SL}_{2k}(\R)$. Indeed multiplication gives smooth
+coordinates wherever the lower right block is invertible, by
+block elimination. The projected distribution on the lattice
+space still has bounded density, since a compact set has only
+finitely many overlapping translates by the discrete group.
+Left translation by $a_R$ preserves this bound. Also
+$a_R p a_R^{-1}$ is uniformly bounded, since its upper right
+block is multiplied by $R^{-2}$.
+
+Consequently each point counted in $\Gamma_S$ maps into a fixed
+larger box in $a_R p u_S\Z^{2k}$ for every such $p$. Applying
+Lemma~\ref{haar} gives
+\[
+          \PP_S\{R^k F_R(S)>H\}\ll H^{-2k}.
+\]
+The count is at most $(2R+1)^k$. Integrating its tail up to this
+bound gives the first estimate for $m>2k$. To restrict to $T(t)$,
+complete the basis $A_i$ as above and use these coordinates on
+$\T^{k^2}$. If the last $k^2-h$ coordinates have magnitude at
+most $R^{-2}$, the original count at $T(t)$ is bounded by the
+count in a fixed larger box at the perturbed matrix. The enlarged
+box bound and integration in this tube of measure
+$\gg R^{-2(k^2-h)}$ give the result.
+\end{proof}
+
+\begin{lemma}\label{ratarcs}
+For each $\delta>0$ there is a finite set $D_\delta$ of rational
+points of $\T^h$ and a constant $C_\delta$ such that, for sufficiently
+large $R$,
+\[
+ F_R(T(t))\ge\delta\quad\Longrightarrow\quad
+ \min_{\xi\in D_\delta}\|t-\xi\|_{\T,\infty}\le C_\delta R^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+Fix all but one coordinate of $u$ so that $\gg_\delta R$
+values of the remaining coordinate are allowed. Each entry
+$\theta$ of the associated column of $T(t)$ then satisfies
+$\|n\theta-b\|_{\T}\le1/R$ for these integers $|n|\le R$,
+with some fixed $b$. Two consecutive qualifying integers in
+the list have a gap $1\le q\ll_\delta1$. Thus
+$\eta=\|q\theta\|_{\T}\le2/R$. In some residue class modulo $q$
+there are $\gg_\delta R$ hits. The full progression in this
+class lifts to a real progression with step of magnitude $\eta$
+and length at most $4$. It therefore meets only boundedly many
+translates of the interval. One translate contains
+$\gg_\delta R$ hits, forcing $\eta\ll_\delta R^{-2}$.
+Repeating for each coordinate and applying the integral left
+inverse of $T$ proves the assertion.
+\end{proof}
+
+\section{Fourier operators on isotropic frames}\label{sec:prime}
+
+For a prime $p$, let $\Z_p=\varprojlim_b\Z/p^b\Z$ be the ring
+of $p$-adic integers, $\Q_p$ its fraction field, and
+$D_p=\Q_p/\Z_p$ the character group of $\Z_p$. We identify $D_p$
+with the subgroup of $\Q/\Z$ of elements of $p$-power order.
+A character with coefficient $a/p^b$ is evaluated by reducing its
+argument modulo $p^b$ and applying $e(a\,\cdot\,/p^b)$.
+Haar probability on $\Z_p$ makes each such residue uniform.
+The compact ring $\ahat=\prod_p\Z_p$ keeps all residues at once.
+Its characters correspond to $\Q/\Z$, with the decomposition into
+primary components.
+
+Write $[X,Y]_p=XY^{\tr}$ and $B_p=B$ on local matrices. Put
+\[
+ G_p=\{g\in\mathrm{GL}_\ell(\Z_p):gg^{\tr}=I\}.
+\]
+An integral frame is primitive if it has rank $k$ modulo $p$.
+
+\subsection{Isotropic frames and perturbations at two}
+
+At odd $p$ two copies of the
+set of squares modulo $p$, one reflected and translated, intersect
+by their sizes, giving $u^2+v^2=-1$ modulo $p$. A nonzero coordinate
+lets us lift one digit at a time. The rows of
+\[
+        \begin{pmatrix}1&0&u&v\\0&1&-v&u\end{pmatrix}
+\]
+supply two isotropic directions in each block of four coordinates.
+Thus at every odd prime there is a totally isotropic $2k$-space.
+Choose a $k$-plane in it and let the rows of $X_0$ be a basis of
+its intersection with $\Z_p^\ell$. This lattice is saturated, so
+$X_0$ is primitive. Let $\mu_p$ be the distribution of $X_0 g$
+for Haar uniform $g\in G_p$. Write $\mu_{p,j}$ for the law after
+adding an independent Haar matrix multiplied by $p^j$, $j\ge0$.
+Thus $\mu_{p,0}$ is Haar probability and $\mu_{p,j}$ is uniform
+on the inverse image of the orbit modulo $p^j$. We write
+$\mu_{p,\infty}=\mu_p$.
+
+At two we require only a totally isotropic $k$-space. For eight
+coordinates the rows of $(I_4,L)$ suffice for four directions, with
+\[
+ L=\begin{pmatrix}
+ a&-b&-c&-d\\ b&a&-d&c\\ c&d&a&-b\\ d&-c&b&a
+ \end{pmatrix},
+ \qquad (a,b,c,d)=(2,1,1,\sqrt{-7}).
+\]
+Indeed $LL^{\tr}=-I_4$. A unit equal to one modulo eight has a
+square root in $\Z_2$. Given an odd root modulo $2^m$, $m\ge3$,
+adding $2^{m-1}$ toggles the next bit of its square. These
+successive approximations are Cauchy. For $k\ge2$ we have
+$4\lfloor\ell/8\rfloor\ge k$, and for $k=1$ take
+$(1,1,1,2,\sqrt{-7})$ on five coordinates.
+
+Let $Z$ be a primitive frame for the resulting $k$-space.
+Choose $W$ with integral rows in its orthogonal complement,
+linearly independent modulo the row space of $Z$ over $\Q_2$,
+and with $WW^{\tr}\ne0$. The quotient carries a nonsingular form
+of dimension $\ell-2k\ge k$, so we can take a vector of nonzero
+norm, extend to $k$ independent vectors, lift and clear denominators.
+Use the layers
+\[
+ X_t=Z+2^t W\quad(t=1,2,\ldots),\qquad X_\infty=Z .
+\]
+They are primitive and have distinct Gram matrices, yet
+$X_t Z^{\tr}=0$ for every $t$. The joint row rank of $X_t,Z$ is
+$2k$ for each finite $t$. Let $\sigma_t$ be the orbit probability
+of $X_t$ under $G_2$ and define $\sigma_{t,j}$ by the same addition
+of noise as for odd primes, with $\sigma_{t,\infty}=\sigma_t$.
+As $t\to\infty$ these orbits agree with the limiting orbit to
+each fixed precision. Constants with subscript $[p]$ may take
+one value for all odd primes and a different fixed value at two.
+They are uniform in $t$ and $j$.
+
+\begin{lemma}\label{projection}
+Let $U\in\mathrm{GL}_k(\Z_p)$ and
+$a_1\ge\cdots\ge a_k\ge0$ be integers. For $X$ with law
+$\mu_{p,j}$ at odd primes or $\sigma_{t,j}$ at two, including
+$j=\infty$, observe row $i$ of $UX$
+modulo $p^{a_i}$. The density of the observations relative to
+the uniform law on all these entries is bounded by
+\[
+                     C_{[p]}p^{\sum_{i=1}^k i a_i}.
+\]
+\end{lemma}
+\begin{proof}
+We first bound the size of the orbit modulo $p^m$, $m\ge1$,
+from below by
+\begin{equation}\label{orbitcount}
+                c_{[p]}p^{m(k\ell-k(k+1)/2)}.
+\end{equation}
+For odd $p$ work first over $\Q_p$. Choose $D$ with
+$[X_0,D]_p=I$ and $[D,D]_p=0$. Starting with any integral dual
+$D'$ (available by primitivity), subtract
+$\tfrac12[D',D']_p X_0$ from $D'$. Choose a row basis $Z$ of
+the orthogonal complement of $X_0,D$ and put $J=[Z,Z]_p$.
+At odd primes the whole basis may be taken unimodular integral
+because the hyperbolic block has unit determinant.
+For an invertible $A$, an arbitrary $k\times(\ell-2k)$ matrix
+$C$ and a skew-symmetric $k\times k$ matrix $H$, the frame
+\[
+   Y=A X_0+(H-\tfrac12 CJC^{\tr})A^{-\tr}D+CZ
+\]
+is isotropic. Put $D_Y=A^{-\tr}D$. Map $X_0,D$ to $Y,D_Y$,
+respectively, and each orthogonal complementary row $z$ to
+$z-[z,Y]_p D_Y$. This is an isometry, as can be checked on
+the three blocks by $[Y,D_Y]_p=I$. At odd primes take
+$A\in\mathrm{GL}_k(\Z_p)$ and the other parameters integral.
+The isometry lies in $G_p$. The parameters are recovered modulo
+$p^m$ from the block coefficients of $Y$, giving \eqref{orbitcount}
+because the invertible fraction is bounded below in terms of $k$.
+At two put $d_0=k\ell-k(k+1)/2$.
+On skew matrices $H$ with zero diagonal the linear map
+$H\mapsto X_t H$ has rank $d_0$ modulo two. Indeed extend the
+rows of $X_t$ to an invertible matrix $U_0$. The first $k$ rows of
+$U_0 H U_0^{\tr}$ give exactly $d_0$ free entries since congruence
+permutes alternating matrices. Choose a unit minor of size $d_0$
+and set the other input entries to zero. The Cayley matrix
+$(I+2H)(I-2H)^{-1}$ belongs to $G_2$. On subtracting $X_t$
+from its translate and dividing by four we obtain
+\[
+              X_t H(I-2H)^{-1}.
+\]
+In the selected output entries this is an invertible linear map
+plus twice a $1$-Lipschitz function of the selected inputs, by the
+geometric series in the $2$-adic maximum norm. It is onto
+$\Z_2^{d_0}$ by the contraction principle, solving for the linear
+part with the remainder on the other side. This gives at least
+$2^{(m-2)d_0}$ residues for $m\ge2$, as required.
+
+For an upper bound on completions we may count all primitive
+frames extending the observations with the prescribed Gram matrix
+of the transformed frame. Row multiplication by $U$ preserves
+primitivity and the orbit size. First take
+$j=\infty$, $m=a_1>0$. At the step of specifying digit $b$,
+$1\le b\le m$, the first $r_b=\#\{i:a_i\ge b\}$ rows of that
+digit are prescribed. At an odd prime and $b=1$, choose the
+remaining rows in order. Row $i$ is orthogonal to $i-1$ independent
+vectors and has zero norm. The form on their orthogonal complement
+has positive rank, so there are at most $2p^{\ell-i}$ choices
+by the elementary degree bound for zeros of a quadratic polynomial.
+For $b\ge2$ the lift equations are linear in the new digits.
+When row $i$ is reached, pairing with the preceding $i-1$ rows
+and with itself gives $i$ independent linear conditions on this
+digit, by primitivity and invertibility of two. Hence there are at
+most $p^{\ell-i}$ choices.
+
+At two take the first two digits without restrictions for an
+upper bound, at a constant cost. For $b\ge3$ use the diagonal
+norm equation modulo $2^{b+1}$ when prescribing the row modulo
+$2^b$. The norm is determined at this precision, and adding
+$2^{b-1}v$ changes it by $2^b$ times the pairing with $v$
+modulo $2^{b+1}$. The $i$ equations are again independent,
+using modulus $2^b$ for off-diagonal entries. Thus the total
+number of completions is at most
+\[
+    C_{[p]}p^{\sum_{b=1}^m\sum_{i>r_b}(\ell-i)} .
+\]
+Divide by \eqref{orbitcount}. The probability of the prescribed
+data is at most $C_{[p]}p^{-\sum_i(\ell-i)a_i}$, as asserted.
+For finite $j$ replace each $a_i$ by $\min(a_i,j)$ and use
+independent uniform higher digits. The added Haar matrix stays
+Haar after multiplication by $U$.
+\end{proof}
+
+\subsection{Elementary divisors and Fourier norms}
+
+When the inputs have laws $\sigma,\sigma'$, a kernel acts from
+$L^2(\sigma')$ to $L^2(\sigma)$ by integration in its second variable. Write $e_p$ for character evaluation as above.
+For $S\in D_p^{k\times k}$ let $a_1\ge\cdots\ge a_k\ge0$ be
+the elementary divisor exponents of its image, so independent
+invertible row and column operations over $\Z_p$ bring $S$ to
+$\operatorname{diag}(p^{-a_1},\ldots,p^{-a_k})$ modulo $\Z_p$.
+This follows by Smith reduction after clearing denominators.
+Let $b=\sum_i a_i$.
+
+\begin{lemma}\label{localnorm}
+Take either frame law at the given prime on each side, allowing
+different layers and precisions and including the limiting laws.
+The kernel
+$e_p(\pair S{[X,Y]_p})$ has operator norm at most
+\[
+          C_{[p]} p^{-b\ell/2+\sum_i i a_i}.
+\]
+For Haar input one may omit the constant and the positive term
+in the exponent. The number of matrices $S$ of this type is at most
+\[
+                   C_k p^{\sum_i(2k-2i+1)a_i}.
+\]
+\end{lemma}
+\begin{proof}
+After the two row changes on $X,Y$, the kernel is the Fourier
+pairing of two copies of the finite group
+$\prod_i(\Z/p^{a_i}\Z)^\ell$.
+With uniform probabilities its norm is the reciprocal square root
+of the order by character orthogonality. For arbitrary inputs
+first take conditional expectations onto the observed residues.
+Changing the two underlying measures costs at most the product
+of the square roots of their maximum densities, by multiplication
+on either side by the corresponding square root densities.
+Lemma~\ref{projection} gives the norm bound.
+
+Let $I=\bigoplus_i\Z/p^{a_i}\Z$. A matrix of this type factors
+through a surjection $\Z_p^k\to I$ and an injection $I\to D_p^k$.
+There are at most $p^{kb}$ choices for each and each matrix has
+$|\operatorname{Aut}I|$ factorizations. The endomorphism group has
+order $p^{\sum_{i,j}\min(a_i,a_j)}=p^{\sum_i(2i-1)a_i}$.
+A fraction bounded below in terms of $k$ are invertible.
+Indeed modulo $pI$ the matrix is block triangular with uniform
+diagonal blocks grouped by equal positive exponents. Invertibility
+of those blocks suffices, since a surjection modulo $pI$ lifts to
+a surjection on $I$ by successive approximation. This proves the
+count.
+\end{proof}
+
+For $\xi\in D_p^h$ use $S=T(\xi)$. Since the map is injective,
+summing over matrices bounds the sum over characters. Put
+$\theta=\ell/2-2k\ge1/2$. Combining the two estimates at fixed
+type gives the exponent $-\sum_i(\theta+i-1)a_i$.
+There are at most $(1+b)^k$ types with sum $b$. Thus for the
+nonzero frequencies the sum of the operator norms is
+\begin{equation}\label{localsums}
+ \begin{cases}
+ O_{[p]}(p^{-\theta}) &\text{for the frame laws,}\\
+ O_k(p^{-1-\theta}) &\text{for Haar probability.}
+ \end{cases}
+\end{equation}
+For each fixed prime the tail $b>B$ tends to zero uniformly in
+$j$ and in both layers.
+
+The individual norms need not be summable over primes. Take the
+full matrix space $E$ and $\ell=4k+1$. For each odd $p$ there are
+$(p^k-1)^2/(p-1)$ rank-one characters of order $p$, indexed by
+$uv^{\tr}/p$ with $u,v$ nonzero modulo $p$, up to reciprocal scaling.
+For either input precision at least one, the kernel depends on $X$
+through the isotropic vector $u^{\tr}X\bmod p$. There are at most
+$2p^{\ell-1}$ such vectors. Hence the operator has rank at most
+$2p^{\ell-1}$ and Hilbert--Schmidt norm one, so its norm is at
+least $(2p^{\ell-1})^{-1/2}$. The sum at $p$ is therefore
+$\gg_k 1/p$. The divergence over primes is the reason for
+working with the normalized operators in the next section.
+
+\section{Normalized incidences and the arithmetic diagonal}\label{sec:couple}
+
+Write $J_\sigma$ for the orthogonal projection onto constants in
+$L^2(\sigma)$. It is the integral operator with kernel one.
+For odd $p$ and $\sigma=\mu_{p,j}$, $1\le j\le\infty$, define a measure
+and its mass by
+\begin{equation}\label{localmeasure}
+ \lambda_{p,j}=\lim_{m\to\infty}p^{mh}
+     \1_{\{B_p(X,Y)=0\bmod p^m\}}\,(\sigma\otimes\sigma),
+     \qquad m_{p,j}=\lambda_{p,j}(1).
+\end{equation}
+Each approximation is a finite sum of the character kernels in
+Lemma~\ref{localnorm} over $\xi$ of order dividing $p^m$.
+By \eqref{localsums} these operators converge in norm uniformly
+in $j$ at a fixed prime. This proves weak convergence of the
+positive measures, since it gives convergence on continuous
+product tests including the constant, and their linear span is
+uniformly dense. Also $\lambda_{p,j}$ converges weakly to
+$\lambda_{p,\infty}$ as $j\to\infty$, by first fixing $m$.
+
+\begin{proposition}\label{coupling}
+All masses $m_{p,j}$ are positive. The two marginals of
+$\lambda_{p,j}/m_{p,j}$ are $\mu_{p,j}$. The corresponding
+operator $L_{p,j}$ is a contraction and
+\begin{equation}\label{mixprime}
+ \|L_{p,j}-J_{\mu_{p,j}}\|\le C_{[p]}p^{-\theta}.
+\end{equation}
+For every $s\ge1$ there is a probability measure $\kappa_{p,s}$
+absolutely continuous with respect to $\lambda_{p,\infty}$ with
+both marginals $\mu_p$, concentrated on $X\equiv Y\bmod p^s$.
+\end{proposition}
+\begin{proof}
+For $m\le j$, all input frames modulo $p^m$ form a single orbit
+of $G_p$. Thus the two marginals of the approximant in
+\eqref{localmeasure} are constant multiples of $\sigma$, by
+invariance. For finite $j$ and $m>j$, fix $X$ and condition the
+second frame on its residue modulo $p^j$. The remaining Haar
+digits enter the congruence through the surjection
+\[
+               W\mapsto B_p(X,W):\mathcal X(\Z_p)\to\Z_p^h .
+\]
+Indeed $X$ is primitive and the $A_i$
+extend to a basis. Therefore, given incidence modulo $p^j$, the
+next $m-j$ digits match with probability $p^{-(m-j)h}$. The same
+holds over the second marginal. Hence for finite $j$ the mass is
+the mass at level $m=j$, which is positive because equal residues
+are incident.
+
+\smallskip\noindent\emph{Positive limiting mass on small orbits.}
+
+For the limiting frames write $G_{p,s}$ for the kernel of reduction
+of $G_p$ modulo $p^s$. Each of its orbits $C$ in $X_0G_p$ is
+compact and open in the frame orbit, since the subgroup has finite
+index and its orbits are disjoint compact sets. Each $C$ has positive
+$\mu_p$-mass. Fix $X\in C$. There is an isotropic $2k$-space
+containing its rows, obtained from the original one by the group
+action. Choose complementary rows $Z$ there. For sufficiently large
+$N$ we have $Y=X+p^N Z\in C$. Indeed an isometry close to the
+identity carrying $X$ to this $Y$ is given by the dual-frame
+construction in Lemma~\ref{projection}, applied in a basis starting
+with $X$. We have
+\[
+                 [X,Y]_p=0,\qquad
+                \rk\begin{pmatrix}X\\Y\end{pmatrix}=2k .
+\]
+Let $H$ range over skew-symmetric matrices over $\Q_p$.
+Then $XHY^{\tr}$ ranges over all $k\times k$ matrices, by specifying
+an arbitrary cross block for an alternating form in a basis beginning
+with the rows of $X,Y$. For
+\[
+   V(t)=\sum_i t_i H_i,\qquad
+   g(t)=(I+V(t))(I-V(t))^{-1},
+\]
+we have $g(t)g(t)^{\tr}=I$ near zero. Differentiation
+of $[X,Yg(t)]_p$ at zero gives $-2XH_iY^{\tr}$ in direction $i$.
+The independence of the $A_i$ thus allows us to choose $H_i$
+so that $t\mapsto B_p(X,Yg(t))$ has identity derivative.
+
+For some large $b$ and for $X',Y'$ in sufficiently small relative
+neighborhoods $V,W$ of $X,Y$ in $C$, the map
+\[
+               t\mapsto B_p(X',Y'g(t)),\quad t\in p^b\Z_p^h,
+\]
+is a bijective isometry onto $p^b\Z_p^h$ and $g(t)\in G_{p,s}$.
+For detail, on a small ball expand $(I-V(t))^{-1}$ as a
+geometric series. The norms of the coefficients of degree $d$
+are bounded by $L^{d+1}$ for some fixed $L$, uniformly in the
+nearby frames. Hence the terms of degrees at least two have
+Lipschitz constant less than one on a sufficiently small ball,
+using the bound $p^{-b(d-1)}$ for a degree $d$ monomial there.
+The linear term differs from the identity by an operator of norm
+less than one by continuity, and the constant term is in
+$p^b\Z_p^h$ after shrinking $V,W$. This is the identity plus
+a strict contraction taking values in the ball. The ultrametric
+inequality gives isometry, and iteration of the contraction for
+each prescribed target gives surjectivity.
+
+For uniform $t$ in this ball, the probability of the congruence
+in \eqref{localmeasure} is thus $p^{-(m-b)h}$ when $m\ge b$.
+Average that congruence with $Y'$ replaced by $Y'g(t)$ on
+$C\times C$. By invariance in the second variable of the
+underlying product measure on this set, the approximating mass
+of $C\times C$ is unchanged. Restriction of the average to
+$V\times W$ now gives a lower bound
+\[
+                       p^{bh}\mu_p(V)\mu_p(W)>0.
+\]
+The set $C\times C$ is compact, so the bound holds for
+$\lambda_{p,\infty}$ as well, by the closed-set inequality for weak
+convergence.
+
+We have proved $m_{p,\infty}>0$.
+The normalized restriction of $\lambda_{p,\infty}$ to $C\times C$
+has two invariant marginals on $C$. Both are the normalized
+restriction of $\mu_p$ to $C$, by uniqueness of invariant
+probability on a transitive compact group space. Indeed, averaging
+a continuous function over $G_{p,s}$ makes it constant on the orbit.
+Take the mixture of these restrictions with weights $\mu_p(C)$
+over the positive-measure orbits. They have total weight one.
+This gives $\kappa_{p,s}$.
+
+Finally the two probability marginals imply contraction by
+Cauchy--Schwarz. The zero character contributes $J_\sigma$
+before normalization. The rest has norm $O_{[p]}(p^{-\theta})$
+by \eqref{localsums}, so $m_{p,j}=1+O_{[p]}(p^{-\theta})$.
+This proves \eqref{mixprime} for large primes. For the finitely
+many others use contraction, increasing the constant.
+\end{proof}
+
+Put $\mu=\bigotimes_{p>2}\mu_p$, on the space of frames over
+$\ahat_{\rm odd}=\prod_{p>2}\Z_p$. For $s\ge2$ write
+\begin{equation}\label{arith}
+ \Lambda=\bigotimes_{p>2}(\lambda_{p,\infty}/m_{p,\infty}),\qquad
+ K_s=\bigotimes_{2<p\le s}\kappa_{p,s}\ \otimes\
+             \bigotimes_{p>s}(\lambda_{p,\infty}/m_{p,\infty}).
+\end{equation}
+All these probabilities have both marginals $\mu$. Each $K_s$
+is absolutely continuous with respect to $\Lambda$ since only
+finitely many factors change. For any fixed odd modulus the two
+coordinates under $K_s$ eventually agree modulo that modulus with
+probability one.
+
+\subsection{The product over large primes}
+
+For any finite family of contractions $L_p$ with constant
+marginals one, so $L_p1=L_p^*1=1$, one has
+\begin{equation}\label{tensor}
+  \left\|\bigotimes_p L_p-\bigotimes_p J_p\right\|
+                    \le\max_p\|L_p-J_p\|,
+\end{equation}
+where $J_p$ projects onto the constants in the corresponding space.
+Indeed decompose each factor into constants and mean-zero functions.
+The tensor of constants gives zero in the difference. On any
+other summand there is at least one mean-zero factor, and there
+the norm is bounded by $\|L_p-J_p\|$. The summands are orthogonal
+and invariant. This argument applies to kernels that are not
+symmetric. For the infinite product with its probability marginals,
+the corresponding estimate follows by density of functions depending
+on finitely many coordinates. In particular all primes above $P$
+in \eqref{arith} can be replaced by independent coordinates with
+operator error $O(P^{-\theta})$.
+
+\subsection{Incidences between different layers at two}
+
+Write $\lambda_{t,u;j}$ for the measure defined as in
+\eqref{localmeasure} with $p=2$ and inputs $\sigma_{t,j},\sigma_{u,j}$,
+where $t,u$ may include $\infty$ and $1\le j\le\infty$.
+We keep its original mass, possibly zero. The same character
+argument gives existence, bounded mass and bounded operator norm,
+uniformly in the layers and precision. At each fixed precision
+the residue distributions are eventually constant when either layer
+index or the noise index tends to infinity. The uniform tails in
+\eqref{localsums} imply joint weak continuity of $\lambda_{t,u;j}$
+in the three indices on the one-point compactification of the
+positive integers. The marginal argument in Proposition~\ref{coupling}
+applies without division. Both marginals are the corresponding
+input laws multiplied by the mass.
+
+\begin{lemma}\label{twojoin}
+For each finite $t$ there is a probability $\eta_t$ absolutely
+continuous with respect to $\lambda_{t,\infty;\infty}$, with
+marginals $\sigma_t,\sigma_\infty$, concentrated on
+$X\equiv Y\bmod 2^t$.
+\end{lemma}
+\begin{proof}
+The indicated congruence is an invariant clopen set for the
+simultaneous action of $G_2$. Its intersection with the product
+of the two orbits contains $(X_t,Z)$. At that pair $X_t Z^{\tr}=0$
+and the stacked row rank is $2k$. Apply the Cayley argument in
+Proposition~\ref{coupling} at this pair over $\Q_2$, taking
+$g(v)\equiv I\bmod 2^t$ on a sufficiently small parameter ball
+$2^b\Z_2^h$. The derivative factor two is invertible over $\Q_2$,
+and shrinking the ball absorbs any denominators in the chosen
+skew matrices. The congruence is preserved when the second
+variable alone is multiplied by $g(v)$. Averaging as before on
+this congruence gives limiting mass at least
+$2^{bh}\sigma_t(V)\sigma_\infty(W)>0$ for sufficiently small
+orbit neighborhoods $V,W$ with product inside the congruence.
+Normalize the restriction. Invariance and transitivity give the
+asserted marginals separately on the two orbits.
+\end{proof}
+We will use this normalization only after a zero integral has been
+obtained. No lower bound uniform in $t$ is required.
+
+\subsection{Loss of incidence mass in dimension five}
+
+For lines in dimension five one can see precisely why comparing
+two copies of the limiting orbit at two would fail. Take $k=h=1$
+and $\ell=5$. For independent $X,Y$ with law $\sigma_\infty$,
+\begin{equation}\label{five}
+           2^j\PP\{X\cdot Y\equiv0\bmod 2^j\}\asymp2^{-j/2}.
+\end{equation}
+In particular the entire measure $\lambda_{\infty,\infty;\infty}$
+vanishes. In contrast, the finite layer defined using
+$Z=(1,1,1,2,\sqrt{-7})$ and $W=(1,-1,0,0,0)$ has
+$X_t\cdot X_t=2^{2t+1}$ and $X_t\cdot Z=0$, giving the transversal
+pair in Lemma~\ref{twojoin}.
+
+To prove the upper estimate, fix $X=Z$ by transitivity. Complete
+$X$ to a hyperbolic pair $X,D$ over $\Q_2$, with $X\cdot D=1$,
+by subtracting half the norm times $X$ from a dual vector.
+The orthogonal three-space $V$ is anisotropic by the absence
+of isotropic planes. Write $Y=aX+bD+w$ with $w\in V$.
+Compactness bounds $|a|_2$. The minimum of $|w\cdot w|_2$ on
+the unit sphere in $V$ is positive, so
+$\|w\|_2^2\ll |w\cdot w|_2=|2ab|_2$, using a $2$-adic maximum
+norm. If $b=X\cdot Y$ is divisible by $2^j$, it follows that
+$Y\equiv aX\bmod 2^s$ for $s=\lfloor j/2\rfloor-O(1)$,
+with $a$ integral for large $j$ by primitivity of $X$. There
+are at most $2^s$ such residues, each of probability
+$O(2^{-4s})$ by \eqref{orbitcount}. This proves the upper bound.
+
+For the lower estimate take $s=\lceil(j+1)/2\rceil$. All primitive
+isotropic vectors together occupy $O(2^{4s})$ residues modulo
+$2^s$ by the completion count in Lemma~\ref{projection}. This
+set of residues is invariant under unit scaling, which acts
+freely. Thus there are $O(2^{3s})$ projective classes.
+By Cauchy--Schwarz the probability that $X,Y$ have the same
+class is $\gg2^{-3s}$. On this event $Y\equiv aX\bmod 2^s$
+for a unit $a$. Then
+$-2a X\cdot Y=(Y-aX)\cdot(Y-aX)$ is divisible by $2^{2s}$.
+This proves the reverse estimate in \eqref{five}.
+
+\section{Real incidence and rational frequencies}\label{sec:arcs}
+
+Use $d=k\ell$ for the real dimension of a matrix variable. The real
+incidence measure we use is the weak limit
+\begin{equation}\label{realdef}
+ \lambda_\infty=\lim_{\eta\downarrow0}
+   (2\eta)^{-h}\1_{\{|B(X,Y)|_\infty\le\eta\}}\,(\gamma\otimes\gamma).
+\end{equation}
+
+\begin{lemma}\label{real}
+The measure in \eqref{realdef} exists, is finite and has both
+marginals absolutely continuous with respect to $\gamma$. If
+$0\le f\le1$ is measurable and
+$\int f(X)f(Y)\,d\lambda_\infty(X,Y)=0$, the Lebesgue density
+points of $\{f>0\}$ of full row rank form an independent set.
+\end{lemma}
+
+\begin{proof}
+For $|f|,|g|\le1$, independent standard Gaussian $X,Y$ and a real
+$k\times k$ matrix $S$ we have
+\begin{equation}\label{realchar}
+ \left|\E f(X)g(Y)e(\pair S{XY^{\tr}})\right|
+ \le \det(I+8\pi^2 SS^{\tr})^{-\ell/4}.
+\end{equation}
+After Cauchy--Schwarz in $Y$ the square is bounded by
+$\E\exp(-2\pi^2\|S^{\tr}(X-X')\|_{\frob}^2)$ with $X'$ an
+independent copy. The Gaussian integral gives the bound. We shall also use
+the $L^2(\gamma)$ operator norm estimate
+\begin{equation}\label{l2real}
+     \|K_t\|\le \det(I+4\pi^2T(t)T(t)^{\tr})^{-\ell/4}
+                     =:D(t),
+ \quad K_t(x,y)=e(t\cdot B(x,y)).
+\end{equation}
+Indeed $K_t K_t^*$ has nonnegative symmetric kernel
+$\exp(-2\pi^2\|T(t)^{\tr}(x-x')\|_{\frob}^2)$ whose row
+integrals are maximal at $x=0$ by completing the square.
+That maximum is $D(t)^2$, giving the bound by Cauchy--Schwarz.
+
+The right side is integrable in $S$ over the full matrix space.
+Indeed, appending a row $u$ to a matrix $V$ multiplies
+$\det(I+V^{\tr}V)$ by $1+u(I+V^{\tr}V)^{-1}u^{\tr}$.
+Integrating the resulting determinant to the power $-z$ in $u$
+gives a constant times $\det(I+V^{\tr}V)^{-z+1/2}$ for $z>k/2$.
+Start at $z=\ell/4$ after rescaling and repeat $k$ times.
+The restriction $S=T(t)$ is integrable in $t\in\R^h$ as well.
+For a bounded perturbation $V$ of zero, $I+(S+V)^{\tr}(S+V)$
+and $I+S^{\tr}S$ are comparable as quadratic forms, by the triangle
+inequality in both directions. Integrate in a fixed tube in the
+complementary coordinates.
+
+In particular the pushforward under $B$ of any product of two
+bounded densities relative to $\gamma$ has a continuous Lebesgue
+density given by Fourier inversion. Averaging this density over
+the cube in \eqref{realdef} and letting $\eta$ decrease evaluates
+it at zero. This proves convergence on product tests, with limit
+\begin{equation}\label{realinversion}
+ \int_{\R^h}\E f(X)g(Y)e(t\cdot B(X,Y))\,dt .
+\end{equation}
+For either marginal the convergence is in variation, since the
+Fourier multipliers of the normalized cubes converge pointwise to
+one, are bounded by one and the integrable bound is uniform over
+all tests of norm at most one. Thus the limiting marginals are
+absolutely continuous, and their tightness gives tightness of
+the pair measures. Continuous product tests determine the weak
+limit. The formula extends to bounded measurable product tests by
+approximation, using the marginal absolute continuity and dominated
+convergence in \eqref{realinversion}.
+
+Suppose $B(X_0,Y_0)=0$ with both matrices of full row rank. For
+each fixed $X$ near $X_0$ the map $Y\mapsto B(X,Y)$ has rank $h$,
+since $Y\mapsto XY^{\tr}$ is onto. Choose $h$ coordinates of $Y$
+on which this linear map has a nonsingular minor at $X_0$.
+Write $Y'$ for the remaining $d-h$ coordinates. The coordinates
+$(X,Y',B(X,Y))$ have a continuous positive absolute Jacobian
+near the pair. Setting the last coordinates to zero in the resulting
+integral gives the restriction of $\lambda_\infty$ there with a
+continuous positive density in $(X,Y')$. All derivatives of the
+inverse change of variables are locally bounded. Interchanging
+the roles of the two variables gives the analogous description
+over $Y$.
+
+In the product of balls of radius $\rho$ about the pair the
+incidence mass is consequently at least $c\rho^{2d-h}$ for all
+small $\rho$. For the lower bound take a ball of radius $c'\rho$
+in the free coordinates about the point. The two marginals of
+this restriction have densities at most $C\rho^{d-h}$ relative
+to Lebesgue measure, by integrating over the remaining free
+coordinates. If both centers are density points of $\{f>0\}$,
+the part on which either factor vanishes has mass $o(\rho^{2d-h})$.
+The product integral is then positive. This proves the lemma.
+\end{proof}
+
+\subsection{The grids}
+
+Fix a finite layer $t$, and an integer $j\ge2$. For an integral
+matrix $X$ put $x=X/R$ and let $z(X)$ be the diagonal image of
+$X$ in $\mathcal X(\ahat)$. We give $X$ mass proportional to
+\begin{equation}\label{sample}
+ \exp(-\|x\|_{\frob}^2/2)\,\1_{H_{t,j}}(X)
+          \prod_{2<p\le j}\1_{\{X\bmod p^j\in X_0 G_p\bmod p^j\}} .
+\end{equation}
+Here $H_{t,j}$ is a union of residue classes modulo $2^{2j}$.
+Above each residue in the orbit of $X_t$ modulo $2^j$ we retain
+the same positive fraction of its lifts and no others. We can take
+all lifts. Allowing a fraction lets us combine several layers while
+keeping the same weight for all points of equal real norm.
+For each fixed finite collection of layers we will use fractions
+bounded below independently of $j$.
+
+Denote the probability in \eqref{sample} by $P_{t,j,R}$, viewed
+on the real space or embedded by $X\mapsto(x,z(X))$. Put
+\[
+ \mu^{[j]}=\bigotimes_{2<p\le j}\mu_{p,j}\otimes
+                    \bigotimes_{p>j}\mu_{p,0},\qquad
+ \nu_{t,j}=\gamma\otimes\mu^{[j]}\otimes\sigma_{t,j},\qquad
+ \nu_t=\gamma\otimes\mu\otimes\sigma_t .
+\]
+Let $\widetilde\nu_{t,j}$ denote the same product as $\nu_{t,j}$
+with its last law conditioned on $H_{t,j}$. We have
+\begin{equation}\label{riemann}
+ P_{t,j,R}\longrightarrow\widetilde\nu_{t,j}
+       \quad(R\to\infty),\qquad
+ \widetilde\nu_{t,j}\longrightarrow\nu_t\quad(j\to\infty).
+\end{equation}
+For a fixed residue test, partition the lattice into classes modulo
+a common multiple of its modulus and all the moduli in the sample.
+The Gaussian Riemann sums in every class have the same leading
+term. The Chinese remainder theorem gives the stated law and
+Gaussian tails give tightness. The second convergence follows from
+agreement at each fixed precision for large $j$, since all base
+residues at two have the same fraction of lifts.
+In particular $\widetilde\nu_{t,j}\le C_t\nu_{t,j}$ with the
+constant depending on the lower bound for that fraction.
+The equations $B(X,Y)=0$ on the integral matrices give the real
+equations after division by $R^2$ and all local equations by
+reduction. We will apply this to pairs in different layers as well
+as within a layer.
+
+\subsection{Exact equations at fixed precision}
+
+For finite measures $\rho,\rho'$ on the real and arithmetic
+product define
+\[
+ \mathcal I_{\rho,\rho'}(t,\xi)=
+ \iint K_t(x,y)
+              \prod_p e_p\big(\xi_p\cdot B_p(z_p,w_p)\big)
+                                 \,d\rho(x,z)d\rho'(y,w),
+\]
+where $\xi\in(\Q/\Z)^h$ has primary components $\xi_p$.
+For layers $a,b$ and measures with densities bounded in
+absolute value by $C_a,C_b$ relative to $\nu_{a,j},\nu_{b,j}$,
+respectively, we have
+\begin{equation}\label{majorant}
+ |\mathcal I_{\rho,\rho'}(t,\xi)|
+ \le C_aC_b D(t)\prod_{p:\xi_p\ne0}\|K_{p,j,\xi_p}\|.
+\end{equation}
+Here $K_{p,j,\xi_p}$ denotes the local character operator in
+the integrand with the probabilities of the corresponding factors
+of $\nu_{a,j},\nu_{b,j}$. The estimate follows by taking the norm
+of a tensor product between the two $L^2$ spaces. For fixed $j$ this bound is summable in $\xi$
+and integrable in $t$, since \eqref{localsums} gives the Haar
+bound at all but finitely many primes.
+
+\begin{lemma}\label{limitsum}
+Fix $j$ and two layers $a,b$, possibly equal. Suppose that
+$\rho_R\le P_{a,j,R}$ and $\rho'_R\le P_{b,j,R}$ are carried by
+sets with $B(X,Y)\ne0$ for every pair from the first and second
+sets, in this order. If along a subsequence the embedded measures
+converge weakly to $\rho,\rho'$, then
+$\rho\le\widetilde\nu_{a,j}$, $\rho'\le\widetilde\nu_{b,j}$ and
+\[
+          \sum_{\xi\in(\Q/\Z)^h}\int_{\R^h}
+                         \mathcal I_{\rho,\rho'}(t,\xi)\,dt=0.
+\]
+\end{lemma}
+\begin{proof}
+The domination follows from \eqref{riemann}. Write $\rho_R(X)$
+and $\rho'_R(Y)$ for the masses before embedding and put
+\[
+ W_R(s)=\sum_{X,Y}\rho_R(X)\rho'_R(Y)e(s\cdot B(X,Y)),
+                    \qquad s\in\T^h .
+\]
+Since the forms are integral and no such pair has $B=0$,
+\begin{equation}\label{absence}
+                       R^{2h}\int_{\T^h} W_R(s)\,ds=0 .
+\end{equation}
+We claim the bound
+\begin{equation}\label{poisson}
+                  |W_R(s)|\ll_j F_R(T(s)^{\tr})^{\ell/2}.
+\end{equation}
+For fixed $j$ the unconditioned product of discrete Gaussians
+dominates $\rho_R,\rho'_R$ up to a factor bounded in $R$ by
+\eqref{riemann} or the corresponding Riemann sum for the normalizer.
+Apply Cauchy--Schwarz in $Y$ with this product weight, discarding
+the bounded density in that variable. Expand the square and use
+the absolute Fourier transform in $Y$. For one column this transform
+at $v$ is bounded by $C\sum_{w\in\Z^k}\exp(-cR^2|v-w|^2)$
+by Poisson summation for a Gaussian. The probability of a difference
+$u$ of two unconditioned Gaussian columns is at most
+$CR^{-k}\exp(-c|u|^2/R^2)$ by completing the square. Thus for
+$S=T(s)^{\tr}$ we have
+\[
+ |W_R(s)|^2\ll_j
+ \prod_{a=1}^\ell \left(R^{-k}\sum_{u,w\in\Z^k}
+        \exp\big(-c(|u|^2/R^2+R^2|Su-w|^2)\big)\right) .
+\]
+The enlarged box estimate of Section~\ref{sec:lattice}, summed in
+integer shells with the Gaussian weight, proves \eqref{poisson}.
+
+Lemmas~\ref{moment} and \ref{ratarcs} apply to the transposed
+basis too. Given $\delta>0$, take disjoint boxes
+$s=\xi+t/R^2$, $|t|_\infty\le L$, around a fixed finite collection
+of rational centers, containing all the boxes of
+Lemma~\ref{ratarcs} for large $R$. Fix $2k<m<\ell/2$. Off these boxes the absolute
+contribution to \eqref{absence} is at most
+\[
+ C_j\delta^{\ell/2-m} R^{2h}\int_{\T^h} F_R(T(s)^{\tr})^m\,ds
+             \ll_j \delta^{\ell/2-m}.
+\]
+On each box the change of variables cancels $R^{2h}$ and the
+integrand tends to $\mathcal I_{\rho,\rho'}(t,\xi)$ by weak
+convergence of the embedded product measures. The rational part
+of the phase is exact on residues and the other part is
+$t\cdot B(X/R,Y/R)$. Dominated convergence applies on every
+fixed box. The same error bound holds after enlarging the finite
+collection and $L$, taking the limit in $R$ first. Exhaust the
+frequencies using \eqref{majorant} and then let $\delta$ decrease
+to zero. This proves the claim.
+\end{proof}
+
+\section{Transfer to finite sets}\label{sec:finish}
+
+\subsection{The limit in the congruence level}
+
+For submeasures $\rho=f\nu_a$ and $\rho'=g\nu_b$, $0\le f,g\le1$,
+define
+\begin{equation}\label{zero}
+ \begin{split}
+ Q_{a,b}(\rho,\rho')=\int & f(x,z,A)\,g(y,w,B')\\
+ &{}\cdot d\lambda_\infty(x,y)\,d\Lambda(z,w)\,
+                   d\lambda_{a,b;\infty}(A,B').
+ \end{split}
+\end{equation}
+Here $z,w$ are the odd arithmetic coordinates and $A,B'$ the
+coordinates at two. We allow infinite layer indices.
+
+\begin{lemma}\label{secondlimit}
+The pairing \eqref{zero} is jointly continuous under weak convergence
+of the submeasures and convergence of both layer indices. For fixed
+finite $a,b$ let $\rho_j\le\widetilde\nu_{a,j}$ and
+$\rho'_j\le\widetilde\nu_{b,j}$ satisfy the zero identity of
+Lemma~\ref{limitsum} and converge weakly along a subsequence to
+$\rho,\rho'$. Then $Q_{a,b}(\rho,\rho')=0$.
+\end{lemma}
+
+\begin{proof}
+The real operator $L_\infty$ is the integral of the operators
+$K_t$ in \eqref{l2real}, of norm at most $\int D(t)\,dt$.
+The integral can be defined on pairs of $L^2$ tests and agrees
+on bounded tests with the pairing against $\lambda_\infty$ by
+\eqref{realinversion}. The odd arithmetic product acts by a
+contraction, and the factor at two is uniformly bounded. The
+tensor product pairing agrees with \eqref{zero} on rectangle
+indicators and hence on bounded measurable functions, by bounded
+almost everywhere approximation. The marginals are absolutely
+continuous with respect to $\nu_a,\nu_b$ respectively.
+
+For fixed $j$ write $f_j,g_j$ for the densities of $\rho_j,\rho'_j$
+relative to the \emph{unthinned} laws $\nu_{a,j},\nu_{b,j}$.
+Their norms are bounded by the reciprocal lower bounds for the
+retained fractions. Divide the zero identity by the positive number
+$\prod_{2<p\le j}m_{p,j}$. By absolute convergence at fixed $j$
+the result is the pairing of $f_j,g_j$ under the tensor product
+of $L_\infty$, the operator of $\lambda_{a,b;j}$, the factors
+$L_{p,j}$ at $2<p\le j$ and the full local character sums at
+$p>j$. In particular we have made no division at two.
+
+For the infinite last group take the limit of finite sums with
+all remaining primes carrying the constant projection.
+The norm error in replacing this group by the constant projection
+is bounded by
+\[
+        \exp\!\left(C_1\sum_{p>j}p^{-1-\theta}\right)-1=o(1)
+\]
+by expanding the product of the norm bounds in \eqref{localsums}.
+Next replace the odd primes $P<p\le j$, for fixed $P\ge2$, by
+constant projections. This costs $O(P^{-\theta})$ in operator norm
+by \eqref{tensor}. No estimate on the product of the masses is needed.
+
+For the remaining primes the finitely many odd normalizers converge
+to positive limits. Truncate the local series at bounded elementary
+divisors. The error is arbitrarily small uniformly for large $j$
+by \eqref{localsums}. Each retained kernel is continuous and
+bounded, and $\rho_j\otimes\rho'_j$ converges weakly. The bound
+in \eqref{majorant} justifies integration in the real frequency
+at each term. The limits are dominated by $\nu_a,\nu_b$ by
+\eqref{riemann}. Restoring the tails and then letting $P$ grow
+gives $Q_{a,b}(\rho,\rho')=0$.
+
+For continuity of \eqref{zero} itself make the same truncations
+directly in the limiting operators. The estimates are uniform in
+both layer indices, the truncated pairings depend continuously on
+the submeasures, and the odd normalizers are fixed. This proves
+the first assertion as well.
+\end{proof}
+
+\subsection{Passing to equal arithmetic coordinates}
+
+For the chosen space $E$ let $\mathcal F_E$ be the set of sequences
+of measures $(\rho_t)_{t\ge1}$ such that
+\[
+       0\le\rho_t\le\nu_t,\qquad
+       Q_{t,u}(\rho_t,\rho_u)=0\quad(t,u\ge1).
+\]
+This is a compact metrizable space in the product of the weak
+topologies, by tightness, closedness of domination and
+Lemma~\ref{secondlimit}. A finite collection satisfying the
+corresponding conditions extends to such a sequence by zeros.
+
+\begin{lemma}\label{slice}
+Let $(\rho_t)\in\mathcal F_E$ and let $\rho_\infty=f\nu_\infty$
+be any weak subsequential limit as $t\to\infty$. Then $0\le f\le1$
+and for $\mu\otimes\sigma_\infty$-almost every $(z,A)$, the full
+row rank points of $\{x:f(x,z,A)>0\}$ agree up to a null set
+with an independent set.
+\end{lemma}
+\begin{proof}
+The domination follows from $\nu_t\to\nu_\infty$.
+Fix a finite $t$, write $\rho_t=f_t\nu_t$, and send the second
+index along the defining subsequence. By continuity
+$Q_{t,\infty}(\rho_t,\rho_\infty)=0$. Nonnegativity allows us
+to replace $\lambda_{t,\infty;\infty}$ by $\eta_t$ from
+Lemma~\ref{twojoin}. This gives
+\[
+ \int f_t(x,z,A)f(y,w,B')\,d\lambda_\infty(x,y)\,
+                     d\Lambda(z,w)\,d\eta_t(A,B')=0 .
+\]
+In this step the second function is fixed, which is essential
+when passing to the diagonal at two.
+
+Let $\tau$ be the sum of the two real marginals of $\lambda_\infty$.
+Approximate $f$ in $L^1(\tau\otimes\mu\otimes\sigma_\infty)$
+by functions $h$ between zero and one of the form
+$\sum_C h_C(y,w)\1_C(B')$, using the cells $C$ of a fixed residue
+partition modulo $2^s$. This is possible by density of simple
+rectangle functions. Replacing the second factor by $h$ costs
+at most the approximation error, uniformly in $t$ by the exact
+marginals. For $t\ge s$ replace $B'$ in $h$ by $A$ without change.
+The integral then becomes the integral against $\rho_t$ of
+\[
+          \sum_C \1_C(A)(L_\infty\otimes L_{\rm odd})h_C(x,z),
+\]
+where $L_{\rm odd}$ is the operator of $\Lambda$.
+The functions of $(x,z)$ in this expression belong to
+$L^2(\gamma\otimes\mu)$. Approximate them by bounded continuous
+functions in this space. The error in the integrals is uniform
+since the $(x,z)$ marginals of the submeasures are dominated by
+$\gamma\otimes\mu$. The cells are clopen. We may therefore pass
+to $\rho_\infty$ along the same subsequence. Removing the
+approximation to $f$ now gives
+\[
+ \int f(x,z,A)f(y,w,A)\,d\lambda_\infty(x,y)\,
+                     d\Lambda(z,w)\,d\sigma_\infty(A)=0 .
+\]
+Replace $\Lambda$ by $K_s$ from \eqref{arith} by nonnegativity
+and absolute continuity. For tests depending on the odd variables
+through a fixed finite modulus, the odd coordinates agree to that
+precision for all large $s$. By the same $L^1$ approximation and
+the exact marginals on both sides, we obtain
+\begin{equation}\label{diagonal}
+ \int f(x,z,A)f(y,z,A)\,d\lambda_\infty(x,y)\,
+                     d\mu(z)\,d\sigma_\infty(A)=0 .
+\end{equation}
+Apply Lemma~\ref{real} on almost every slice, using the Lebesgue
+density theorem.
+\end{proof}
+
+
+\subsection{Choosing a finite mixture}
+
+For a nonnegative bounded Borel function $w$ on the real space
+let $\alpha_E(w)$ be the supremum of $\int_A w\,d\gamma$ over
+measurable independent sets of full row rank matrices. By
+Lemma~\ref{slice}, for continuous such $w$ and any sequence
+in $\mathcal F_E$ we have
+\begin{equation}\label{seqbound}
+                 \limsup_{t\to\infty}\rho_t(w)\le\alpha_E(w) .
+\end{equation}
+Indeed the measures are uniformly tight and any weak limit
+attaining the upper limit is bounded by the limiting product law.
+On almost every arithmetic slice its density is at most one
+and is supported up to null sets on an independent set.
+The full row rank condition has Gaussian probability one.
+
+Enumerate all pairs $(E,w)$ consisting of a nonzero rational
+subspace and a member of a countable $L^1(\gamma)$-dense family
+in the nonnegative cone, chosen continuous with compact support.
+Fix $N\ge1$. There is a probability vector $\pi$ of finite support
+in the integers $t\ge N$ such that, for all of the first $N$ pairs,
+\begin{equation}\label{convexbound}
+     \sup_{(\rho_t)\in\mathcal F_E}\sum_t\pi_t\rho_t(w)
+                        \le\alpha_E(w)+1/N .
+\end{equation}
+To see this take the disjoint union $\mathcal K$ of the first $N$
+compact spaces, one copy for each pair. On each component define
+$h_t=\rho_t(w)-\alpha_E(w)$. These continuous functions are uniformly
+bounded and have pointwise upper limit at most zero. Suppose no such
+vector exists. Then for every $M\ge N$ the convex hull of the
+compact image of $(h_N,\ldots,h_M)$ meets the orthant in which
+every coordinate is at least $1/N$. Otherwise strict separation
+would give nonnegative coefficients, since the orthant is unbounded
+in each positive direction, and normalization of the coefficients
+would give the required vector. Thus some probability on $\mathcal K$
+has integral at least $1/N$ for each of $h_N,\ldots,h_M$.
+Take a weak limit along a subsequence as $M\to\infty$. The
+integrals of all $h_t$, $t\ge N$, are at least $1/N$ for that
+limit, contradicting the reverse Fatou inequality. This proves
+\eqref{convexbound}.
+
+\begin{proof}[Proof of Theorem~\ref{transfer}]
+For fixed $\pi$ let $S$ be its positive support. For sufficiently
+large $j$ the orbits at two of the layers $t\in S$ are disjoint
+modulo $2^j$, by their distinct Gram matrices. Let $n_t(j)$ be
+their respective sizes and $n_*(j)=\min_{t\in S} n_t(j)$.
+The lower bound \eqref{orbitcount} and the completion count
+with no prescribed entries in Lemma~\ref{projection} give
+$n_t(j)\asymp 2^{jd_0}$, where $d_0=k\ell-k(k+1)/2$.
+For each allowed residue at layer $t$ take
+\[
+             \left\lfloor 2^{jk\ell}\pi_t
+                         \frac{n_*(j)}{n_t(j)}\right\rfloor
+\]
+of its lifts modulo $2^{2j}$, in any fixed order. The fraction
+retained is bounded below for this fixed finite mixture. Use
+the union of these layers with the common Gaussian weight of
+\eqref{sample}, normalized once for the whole union. At fixed $j$
+the masses of the layers tend as $R\to\infty$ to the proportions
+of their retained residue counts, by the same Riemann sums as
+in \eqref{riemann}. These proportions tend to $\pi_t$ as $j$
+increases.
+
+For one of the first $N$ pairs, consider the supremal $w$-weighted
+mass of an independent subset of this union. Take subsequences in
+$R$ attaining the upper limit, with independent sets within $o(1)$
+of the suprema. Restrict the individually normalized layer
+probabilities to these sets. By tightness take simultaneous weak
+limits for all $t\in S$. The limits satisfy Lemma~\ref{limitsum}
+for every ordered pair of layers, since all chosen points together
+are independent. Take a subsequence in $j$ attaining the upper
+limit and extract simultaneous weak limits again. Lemma~\ref{secondlimit}
+puts the resulting finite collection in $\mathcal F_E$ on
+extension by zeros. Testing against $w$ and using the layer
+proportions shows that the iterated upper limit is at most
+$\alpha_E(w)+1/N$ by \eqref{convexbound}.
+
+Choose one such mixture for each $N$. Pick strictly increasing
+integers $J_N\ge\max(N,2)$ such that for $j\ge J_N$ its layers are
+disjoint, its retained fractions bounded below by a positive
+constant depending on $N$, and the upper limits in $R$
+for the first $N$ tests bounded by $\alpha_E(w)+2/N$.
+Use this mixture for $J_N\le j<J_{N+1}$. For the finitely many
+initial $j$ take the unrestricted discrete Gaussian. This defines
+$P_{j,R}$ independently of the equation system and test. At
+every fixed $j$ its real law tends to $\gamma$. It follows that
+the iterated upper bound $\alpha_E(w)$ holds for every enumerated
+test. It extends to every bounded nonnegative $w$ continuous
+$\gamma$-almost everywhere. Indeed the change from an approximant
+$v$ costs at most $P_{j,R}(|w-v|)$ on the sample and at most
+$\gamma(|w-v|)$ in the supremum for the limit law. The former
+tends to the latter for each $j$.
+
+For the reverse bound take a compact independent set $K$ of full
+row rank matrices whose weighted mass is arbitrarily close to
+the supremum, by inner regularity. When $K$ is nonempty, the norm
+of $B$ has a strictly positive minimum on $K\times K$. A small
+open neighborhood of $K$ is thus independent. The weighted
+measures converge weakly at each fixed $j$, so the lower limit of
+the supremal weighted mass is at least $\int_K w\,d\gamma$.
+Taking $w=\1_{\U}$ proves the stated limits. On a bounded nonempty
+$\U$ use $w=\1_{\U}\exp(\|x\|_{\frob}^2/2)$ to cancel the Gaussian
+and divide by the total weighted mass, which has positive limit.
+The same proof admits an additional bounded continuous weight.
+\end{proof}
+
+\subsection{Distinct planes and the absence of weights}
+
+\begin{proof}[Proof of Theorem~\ref{grass}]
+Use all $k^2$ equations, so $B(X,Y)=0$ exactly when the row spaces
+are orthogonal. Consider the bounded open region
+\[
+ \U_0=\{x:\ I<xx^{\tr}<\tfrac32 I,\quad
+                       x_{11}>\cdots>x_{k1}>0\}.
+\]
+It has positive volume and null boundary. Under normalized volume
+there the row space has invariant probability. In fact before the
+condition on the first column the law is invariant under right
+orthogonal transformations. Signed row permutations preserve the
+row space and act transitively on the chambers cut out by that
+condition, outside a null set.
+
+An independent Borel subset $A$ of this region gives an independent
+measurable family of planes of measure at least the relative volume
+of $A$. Disintegrate the normalized volume by the row space and
+take the planes on which the conditional mass of $A$ is positive.
+On a set of full measure the conditional probabilities are supported
+on the correct fibers, and we discard the exceptional set. Any two
+planes retained have representatives in $A$. Conversely we may
+pull back independent families. The same argument works for
+a finite collection of color classes, with overlaps resolved in
+a fixed order. Completed measurable sets may always be replaced
+by Borel subsets of equal measure.
+
+Apply the uniform version of Theorem~\ref{transfer} on $\U_0$.
+For the independence ratio we must ensure that row spaces are
+distinct. Call an integral numerator $X$ primitive if it has full
+rank modulo every prime. We claim that the fraction of nonprimitive
+numerators among the allowed points in $\U_0$ has iterated upper
+limit zero. For $j\ge J_1$ and $p\le j$ full rank holds by construction.
+For fixed $p>j$ the limiting probability of rank loss is at most
+\[
+              \sum_{i=0}^{k-1}p^{i-\ell}
+                        \ll_k p^{-(\ell-k+1)}
+\]
+by equidistribution and exposing the rows successively. We justify
+summing these bounds.
+
+Fix $j$. The allowed numerators lie in a box of side $O_j(R)$,
+and their number is $\gg_j R^{k\ell}$. For $L<p\le R$ count in
+that entire box by reduction modulo $p$, each class having at most
+$O_j((R/p)^{k\ell})$ representatives. The fraction is thus at
+most $C_j\sum_{p>L}p^{-(\ell-k+1)}$. For $p>R$ first expose the
+first $k$ columns in a bounding cube with independent uniform
+entries. A zero determinant has probability $O_j(1/R)$ by the
+polynomial zero bound. Otherwise only $O_j(1)$ primes $p>R$ divide
+the determinant, whose magnitude is $O_j(R^k)$. For each such
+prime use the next $k$ columns. Until they span modulo $p$, the
+conditional probability of landing in a prescribed proper subspace
+is $O_j(1/R)$, by solving one nontrivial linear equation for one
+entry. The union bound shows that rank loss at any such prime
+has probability $O_j(1/R)$. Comparing cube and sample sizes
+costs only a fixed factor for this $j$. We can now let $R$, then
+$L$, tend to infinity at fixed $j$, leaving the sum of the
+equidistribution bounds for $p>j$. This sum tends to zero.
+
+Two primitive numerators giving the same real plane have the
+same real row space.
+Their rows are bases of its full integer lattice by Smith normal
+form. Thus $y=Vx$ for some $V\in\mathrm{GL}_k(\Z)$. Each row
+$v$ of $V$ has $\|v\|^2<3/2$ by the inequalities defining $\U_0$,
+so $V$ is a signed permutation. The ordering and signs of the
+first column force $V=I$. Removing the negligible fraction of
+nonprimitive numerators now gives unweighted sets of distinct
+planes. The independence ratio increases by at most the reciprocal
+of the retained fraction as a multiplicative factor. This proves
+the first assertion together with the rotation argument.
+
+Finally suppose every finite set of rational planes can be colored
+with $q$ colors. For fixed $M$ use all layers $1\le t\le M$
+with all lifts. Pull back a single coloring from the finite image
+of their union in $\U_0$, without discarding any numerators.
+Take the two successive weak limits for the restrictions of
+each layer probability to each color in $\U_0$ as above.
+For each color the measures on these $M$ layers belong on extension
+by zeros to $\mathcal F_E$. For $t\le M$ the sum over the colors
+is $\1_{\U_0}\nu_t$, by the null boundary. By compactness take a
+simultaneous limit as $M\to\infty$. Now the sum identity holds for
+every $t$. Finally take a common subsequence as $t\to\infty$ on
+which all $q$ measures converge. Their limiting densities sum
+to $\1_{\U_0}$ almost everywhere. Lemma~\ref{slice} applies to
+all of them on a common set of arithmetic coordinates of full
+measure. Choose one such coordinate at which the sum identity
+also holds almost everywhere in the real variable. The resulting
+measurable independent sets cover $\U_0$ up to a null set.
+Disintegration gives an almost everywhere coloring of the
+Grassmannian. Together with the rotation argument this proves the second assertion.
+\end{proof}
+
+\subsection{The finite Grassmannian constant}
+
+The invariant measure in Theorem~\ref{grass} can also be evaluated
+at every rank. We state precisely the outside input in this
+calculation. Nowicki and Eve \cite[Theorem~10 and Corollary~12]{NE}
+obtain the sharp shadow bound on Grassmannians. Its real
+orthogonality case says that for $2k<\ell$ the largest measure
+of a measurable independent family is the probability of
+\[
+           \mathcal C_e=\{V:\ \|\operatorname{proj}_V e\|^2>1/2\}
+\]
+for any unit $e$, and equality determines the family up to rotation
+and a null set. The preceding transfer and the independent
+rank-one deduction from \cite{IGPBF} do not use this input.
+
+\begin{corollary}\label{numerical}
+For $\ell>4k$ set
+\[
+             a_{k,\ell}=
+ \frac{B_{1/2}((\ell-k)/2,k/2)}{B_1((\ell-k)/2,k/2)} .
+\]
+On the finite configurations of Theorem~\ref{grass} we have
+\[
+  \inf_V i(V)/|V|=a_{k,\ell},\qquad
+  \sup_V\chi_f(V)=a_{k,\ell}^{-1},\qquad
+  \sup_V\chi(V)>a_{k,\ell}^{-1}.
+\]
+Here $\chi_f$ denotes the fractional chromatic number.
+In particular, for $k=2$ and even $\ell\ge10$, some finite set
+of rational two-planes needs at least $2^{(\ell-2)/2}+1$ colors.
+\end{corollary}
+\begin{proof}
+The squared projection of $e$ onto a uniform plane has the law
+of the sum of the first $k$ squared coordinates of a uniform
+unit vector. This gives the displayed beta integral for the cap.
+The first assertion now follows from \cite[Corollary~12]{NE}
+and Theorem~\ref{grass}. For the second, a uniform random rotation
+of the cap cuts out a random independent set on any given $V$
+with inclusion probability $a_{k,\ell}$ at each vertex. Divide
+its probability weights by $a_{k,\ell}$ to obtain a fractional
+coloring, that is, nonnegative weights on independent sets
+covering each vertex with weight at least one. Conversely summing
+the covering inequalities gives $\chi_f(V)\ge |V|/i(V)$.
+
+If equality held for the ordinary chromatic supremum,
+Theorem~\ref{grass} would give a measurable covering up to a
+null set by precisely $a_{k,\ell}^{-1}$ independent sets.
+They would all be extremizers and disjoint modulo null sets.
+For $k\ge2$ any two caps have an open intersection, by taking a
+plane containing both of their defining vectors. For $k=1$ two
+nonorthogonal axes yield intersecting caps, by choosing the
+signs of their unit representatives and taking the bisector.
+Hence in that case all axes would be pairwise perpendicular.
+There can be at most $\ell$ of them, and even $\ell$ orthogonal
+axes leave a positive-measure open set uncovered, by taking a
+unit vector with all coordinates of equal magnitude in this basis.
+This proves strictness. For $k=2$ direct integration gives
+$a_{2,\ell}=2^{-(\ell-2)/2}$.
+\end{proof}
+
+\section{The exponent for finite diameter graphs}\label{sec:diam}
+
+Let $b_{\fin}(n)$ be the largest number of parts of strictly smaller
+diameter required by a finite set of positive diameter in $\R^n$.
+Kahn and Kalai \cite{KK} obtained a lower bound exponential in
+$\sqrt n$. The polynomial method of Akhiiarov, Koshelev,
+Kupavskii and Raigorodskii \cite[Section~5]{AKKR} improved
+the base. Korsky \cite[Theorem~1.1]{K} obtained a bound
+$\exp(n^{1/2+c})$ for compact sets. Kolpakov
+\cite[Corollary~2]{KolMatrix} obtained such a bound for finite sets
+using the same signed translations. We give the improvement in
+the exponent for each fixed admissible alphabet in that construction.
+
+\begin{theorem}\label{main}
+For every sufficiently large $q=2^a-1$ put
+\[
+ A_q=-1/(8q)-\tfrac12\log(1-1/(2q)),\qquad
+ H_q=(4q^2-2q)q^2(q+1)^2 .
+\]
+Then for all sufficiently large $n$,
+\[
+           \log b_{\fin}(n)\gg_q n^{1/2+A_q/\log H_q}.
+\]
+The sets can be chosen on the unit sphere with diameter $\sqrt 2$.
+\end{theorem}
+
+For comparison, the column choice $8(q+1)^{2t}$ in
+\cite[Section~7]{KolMatrix} gives the larger denominator
+$\log((4q^2-2q)(q+1)^4)$ with the same calculation of $A_q$.
+In particular $A_q>1/(8q)$. We use the operator norm region
+as in that work and verify that a constant multiple of $k$
+columns suffices. This leaves open both exponential growth in
+$n$ and equality of the finite and unrestricted numbers, the
+two questions of Kalai \cite[Problems~2.1 and 2.2]{Kalai}.
+
+\begin{proposition}\label{short}
+Let $E$ be as in Theorem~\ref{transfer}, with $I\in E$, and let $s_i(S)$ denote
+the singular values in decreasing order. For some integer $1\le r\le k$, suppose
+\begin{equation}\label{spread}
+           \sum_{i=1}^{r}s_i(S)^2\le\tfrac12\|S\|_{\frob}^2
+                           \qquad(S\in E).
+\end{equation}
+Along any sequence with $\ell\ge64k$, $r\ell\to\infty$ and
+$h\log(r\ell)=o(r\ell)$, there are finite sets of rational matrices
+of full row rank on which the graph joining pairs with $B=0$
+in either order has fractional chromatic number
+$\exp(\Omega(r\ell))$ or larger.
+\end{proposition}
+
+\begin{proof}
+Use the open set of full row rank matrices satisfying
+$\|XX^{\tr}\|_{\op}<4\ell$, denoted by $\U$. Its boundary is
+contained in the zero sets of the two nonzero polynomials
+$\det(XX^{\tr})$ and $\det(XX^{\tr}-4\ell I)$. We have
+$\gamma(\U)\ge1/2$ for large parameters. Indeed a maximal
+$1/4$-separated subset of the unit sphere in $\R^k$ has size at
+most $9^k$ by volume comparison, and controls $\|X^{\tr}\|_{\op}$
+up to a factor $4/3$ by the triangle inequality. At any fixed net
+point $v$, $\|X^{\tr}v\|^2$ is chi-squared with $\ell$ degrees of
+freedom. The exponential moment $(1-2t)^{-\ell/2}$ gives a tail
+at $u\ell$, $u=9/4$, of at most
+$\exp(-\ell(u-1-\log u)/2)$. The union bound suffices.
+
+Let $A$ be a nonempty compact independent subset of $\U$.
+With $X,Y$ independent standard Gaussian matrices, write
+$Z$ for the orthogonal projection of $XY^{\tr}$ onto $E$.
+We use the vanishing-moment argument of \cite[Lemma~2.1]{K}.
+For $S\in E$ put
+\[
+ \psi(S)=\E\,\1_A(X)\1_A(Y)\exp(i\pair S Z).
+\]
+The one-step Cauchy--Schwarz bound \eqref{realchar}, with
+the phase scaled by $1/(2\pi)$, gives
+$|\psi(S)|\le\det(I+2SS^{\tr})^{-\ell/4}$.
+If $a=\|S\|_{\frob}^2/r>0$, then either the first $r$ factors in
+the determinant are all at least $1+a$, or every $2s_i^2$ after
+the first $r$ is at most $a$. In the latter case these terms sum
+to at least $ra$ by \eqref{spread}. The chord bound
+$\log(1+x)\ge x\log(1+a)/a$ on $[0,a]$ then proves the same
+determinant lower bound $(1+a)^r$. In particular for $U\in E$
+\begin{equation}\label{decayspecial}
+       |\psi(\sqrt r U)|\le(1+\|U\|_{\frob}^2)^{-r\ell/4}.
+\end{equation}
+
+Use Euclidean measure on $E$. For $z>0$ Gaussian integration gives
+\begin{align*}
+ J(z)&=\int_E \psi(\sqrt r U)\exp(-z\|U\|_{\frob}^2)\,dU\\
+     &=(\pi/z)^{h/2}\,
+       \E\,\1_A(X)\1_A(Y)\exp(-r\|Z\|_{\frob}^2/(4z)).
+\end{align*}
+On $A\times A$, $\|Z\|_{\frob}$ has a positive minimum.
+Consequently $J$ vanishes faster than any power at the origin.
+On the integral side expand the Gaussian through order $j-1$
+with $j=\lfloor r\ell/8\rfloor$. By \eqref{decayspecial} the
+absolute error after integration is at most
+\[
+ \frac{z^j}{j!}\int_E(1+\|U\|_{\frob}^2)^{-r\ell/8}\,dU
+                         \le\frac{z^j}{j!}\pi^h .
+\]
+Indeed $h\le r\ell/8$ eventually, so the integrand is bounded by
+the product of $(1+u_i^2)^{-1}$ in orthonormal coordinates.
+All the integrated coefficients must vanish, and this error bound
+therefore holds for $|J(z)|$ for all $z>0$.
+
+At $z=r\ell/256$ we have $z^j/j!\le (ez/j)^j\le4^{-j}$
+eventually. Since $h\log(r\ell)=o(r\ell)$, it follows that
+\[
+ \E\,\1_A(X)\1_A(Y)\exp(-64\|Z\|_{\frob}^2/\ell)
+                                      \le\exp(-\Omega(r\ell)).
+\]
+On fixing $X\in A$ and using unrestricted $Y$, the covariance
+of $Z$ is bounded by $4\ell I$, because
+$\|S^{\tr}X\|_{\frob}^2\le4\ell\|S\|_{\frob}^2$. Thus the same
+expectation with exponent $+\|Z\|_{\frob}^2/(16\ell)$ is at most
+$2^{h/2}$. By H\"older with weights $1/1025$ and $1024/1025$,
+the exponents cancel and $\gamma(A)^2\le\exp(-\Omega(r\ell))$.
+Inner regularity now bounds $\alpha(\U)$. Apply
+Theorem~\ref{transfer} in each fixed dimension. For sufficiently
+large $j$ and then $R$, normalization on the sample in $\U$ gives
+a finite probability with independence ratio $\exp(-\Omega(r\ell))$.
+ The weighted independence bound implies the
+claimed fractional chromatic bound by summing the covering
+inequalities against the vertex weights.
+\end{proof}
+
+\subsection{The dimension of the quadratic map}
+
+We recall the signed translation construction of Korsky
+\cite[Section~3]{K} to specify the arithmetic of the forms and
+the dimension. Fix a sufficiently large $q=2^a-1$ and an integer
+$t\ge q^{20}$. Write
+\[
+ G=(\mathbb F_2^a)^t,\quad g=(q+1)^t,\quad N=q^t,\quad
+ s=2^t,\quad k=Ng.
+\]
+For each of the $N$ words $i\in G$ with all symbols nonzero let
+$W_i$ consist of the $s$ words obtained by replacing any subset
+of its symbols by zero. For a bilinear form
+$F:G\times G\to\mathbb F_2$ define, in the basis indexed by $G$,
+\[
+ U_v e_w=(-1)^{F(v,w)}e_{v+w},\qquad
+ L(C)=\bigoplus_i\sum_{v\in W_i}U_v C U_v^{\tr}.
+\]
+The key input is \cite[Lemma~3.1]{K}, which gives a choice of $F$
+for which $E=\im L$ satisfies \eqref{spread} with
+\[
+                         r=\lfloor Ns e^{-t/(8q)}\rfloor .
+\]
+This is a rational subspace spanned by the integral images
+$C_{ab}=L(E_{ab})$ of the matrix units, and $L(I)=sI$.
+In fact $h=g^2$. The commuting conjugations $C\mapsto U_v C U_v^{\tr}$
+are an action of $G$ by orthogonal involutions. On each simultaneous
+character subspace, summation over $W_i$ multiplies by $s$ if the
+character is trivial there. For each character one can choose
+a nonzero symbol at each site in the kernel of the restricted
+character, since $a\ge2$. Thus some summand of $L$ retains that
+subspace and $L$ is injective. In particular $h/k=(1+1/q)^t$
+grows without bound, so the column hypothesis $\ell>4h$ would
+exclude the following choice.
+
+For $\ell=64k$ the condition on $h$ holds, since $h\le g^2$
+and
+\[
+       \frac{g^2}{r\ell}\ll
+            \left(\frac{(q+1)e^{1/(8q)}}{2q^2}\right)^t .
+\]
+
+The matrix $M=\sum_{a,b} C_{ab}\otimes C_{ab}$ is positive
+semidefinite. In fact its block for the ordered pair $(i,j)$ is
+\[
+ \sum_{v\in W_i,\ w\in W_j}
+      \operatorname{vec}(U_v U_w^{\tr})
+      \operatorname{vec}(U_v U_w^{\tr})^{\tr},
+\]
+where $\operatorname{vec}(V)=\sum V_{ab}e_a\otimes e_b$.
+This follows by expanding the image of
+$\sum_{a,b}E_{ab}\otimes E_{ab}
+=\operatorname{vec}(I)\operatorname{vec}(I)^{\tr}$.
+Bilinearity of $F$ gives $U_v U_w^{\tr}=\pm U_{v+w}$ and
+different shifts have disjoint supports. Thus the block rank
+is $|W_i+W_j|$. For each site there are $q$ ordered equal
+choices with two possible sums and $q(q-1)$ ordered unequal
+choices with four possible sums. Consequently
+\[
+          D=\rk M=(4q^2-2q)^t=(Ns)^2(1-1/(2q))^t .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $X_u$ for the columns of $X$ and take the vector $\Phi(X)$
+with blocks $M^{1/2}(X_u\otimes X_v)$, $1\le u,v\le\ell$, in a
+space of dimension $D\ell^2$. Direct expansion gives
+\[
+ \pair{\Phi(X)}{\Phi(Y)}
+   =\sum_{a,b}\left(\sum_u X_u^{\tr} C_{ab}Y_u\right)^2
+   =\sum_{a,b}\pair{C_{ab}}{XY^{\tr}}^2.
+\]
+It is nonnegative and vanishes exactly when $B(X,Y)=0$.
+Taking $Y=X\ne0$ gives a positive value since $I\in E$.
+Normalize each vector to unit length. The finite set from
+Proposition~\ref{short} has an edge for all large $t$, so the
+diameter of its image is $\sqrt 2$. A coloring of the image
+pulls back to a coloring of the original graph, even when
+different vertices have the same image.
+
+In dimensions $n_t=D\ell^2=64^2 H^t$, where
+$H=(4q^2-2q)[q(q+1)]^2$, we therefore have
+\[
+        \log b_{\fin}(n_t)\gg r\ell
+             \gg\sqrt{n_t}\exp(tA_q).
+\]
+Indeed $\sqrt D=Ns(1-1/(2q))^{t/2}$. Embedding into larger
+dimensions by appending zeros and using the constant ratio
+$n_{t+1}/n_t=H=H_q$ proves the assertion.
+\end{proof}
+
+\section*{Acknowledgment}
+I asked for a sustained search for problems with a documented history
+of partial results and for an assessment against the strongest known
+form of each result. I also asked that advances on one problem be
+developed together and that critical proofs receive independent
+checks. In particular I asked for checks of closely related
+manuscripts as results improved. The comparison with Kolpakov's
+matrix theorem led us to focus on the column threshold and its
+consequences for Grassmannians. Astra, an AI assistant from OpenAI, identified the finite
+question in Korsky's work, developed the transfer argument and the
+shorter-column estimate, checked the literature, and drafted this
+paper. Separate AI readings examined the lattice estimates, the
+local calculations and the limiting argument. The signed translations
+and the proof of their singular value estimate are due to Korsky.
+
+\begin{thebibliography}{9}
+\bibitem{AKKR}
+A. Akhiiarov, M. Koshelev, A. Kupavskii and A. Raigorodskii,
+\emph{A polynomial method over formal power series},
+\arxiv{2610.39460}, 2026.
+\bibitem{Davies}
+J. Davies, \emph{Measurable obstructions for unmeasurable
+colourings}, \arxiv{2610.12301}, 2026.
+\bibitem{IGPBF}
+A. Ibiapina, C. A. Gomes, A. Pio, S. Belo and E. Ferreira,
+\emph{An orthogonality inequality in $\mathbb{RP}^{n-1}$
+and the double-cap conjecture}, \arxiv{2610.27523}, 2026.
+\bibitem{KK}
+J. Kahn and G. Kalai, \emph{A counterexample to Borsuk's conjecture},
+Bull. Amer. Math. Soc. (N.S.) \textbf{29} (1993), 60--62.
+\bibitem{Kalai}
+G. Kalai, \emph{Some old and new problems in combinatorial geometry I:
+Around Borsuk's problem}, Surveys in Combinatorics 2015,
+Cambridge University Press, 2015, 147--174. \arxiv{1505.04952}.
+\bibitem{KolReal}
+A. Kolpakov, \emph{A finite counterexample to Borsuk's conjecture
+in dimension 44},
+\href{https://hexagonmath.org/pdf/2612.08623v2}{Hexagon 2612.08623v2},
+28 December 2026.
+\bibitem{KolMatrix}
+A. Kolpakov, \emph{Finite rational configurations for bilinear
+orthogonality and the Borsuk problem for finite sets},
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/534767be356f19f3dfba5ed9281bce87cfa741ec/manuscript/matrices.pdf}{research manuscript}, 26 December 2026.
+\bibitem{K}
+S. Korsky, \emph{Beyond the square root in Borsuk's problem},
+\href{https://hexagonmath.org/pdf/2612.05775v1}{Hexagon 2612.05775v1},
+21 December 2026.
+\bibitem{NE}
+M. Nowicki and Artificial Hyperintelligence Eve,
+\emph{Sharp inequalities for nested subspaces},
+XY\'EUNXA, version 1.0, 13 December 2026,
+\href{https://doi.org/10.5281/zenodo.25199613}{doi:10.5281/zenodo.25199613}.
+\end{thebibliography}
+\end{document}
