@@ -52,25 +52,26 @@
 Finite orthogonality graphs and transfer\\ for systems of bilinear equations\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 29 December 2026
+\vspace{3pt}Version 2.0, 29 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove a finite rational transfer theorem for arbitrary systems of rational
-linear conditions on $XY^{\tr}$, where $X,Y$ have $k$ rows and
-$\ell>4k$ columns. The column threshold is independent of the
-number of equations. For $k$-planes in $\R^\ell$ the supremal
-invariant measure of a measurable family with no two orthogonal
-members equals the infimum of the independence ratios of finite
-sets of distinct rational planes. The corresponding ordinary and almost
-everywhere measurable chromatic numbers agree. For lines this
-includes dimensions five and six. The proof uses a lattice
-count with a sharp tail exponent, finite Fourier transforms on
-isotropic frames and an operator estimate for the product over
-large primes. The latter permits transfer in cases where the sum of the
-individual frequency operator norms diverges. We also improve
-the exponent obtained from the signed translations of Korsky
-for finite diameter graphs.
+We determine the infimum of the independence ratios of finite
+sets of distinct real lines with orthogonality as adjacency,
+in every dimension. It is the spherical measure of the double
+cap of angular radius $\pi/4$. The finite fractional chromatic
+number is its reciprocal. We prove that ordinary coloring and
+measurable coloring on a set of full measure require the same
+number of colors. In dimension four this number is eight.
+The low-dimensional transfer uses different heights for the
+two endpoints of an edge. In dimension three we work over
+$\Q(\sqrt2)$ and average the congruences imposed by the common
+divisor of a cross product. For arbitrary systems of rational
+linear conditions on $XY^{\tr}$, where $X,Y$ have $k$ rows, we
+prove a finite rational transfer theorem in $\ell>4k$ columns,
+independently of the number of equations. We apply it to
+Grassmannians and improve the exponent obtained from the signed
+translations of Korsky for finite diameter graphs.
 
 \section{Finite and measurable orthogonality}
 
@@ -116,27 +117,70 @@ taking its union with its negative. The double-cap theorem of
 Ibiapina, Gomes, Pio, Belo and Ferreira \cite{IGPBF} gives its
 value. With $B_x(a,b)=\int_0^x u^{a-1}(1-u)^{b-1}\,du$ we obtain
 \begin{corollary}\label{lines}
-For $\ell\ge5$ the infimum of $i(V)/|V|$ over finite sets of
-real lines in $\R^\ell$ is
+For every $\ell\ge2$ we have
 \[
-        \frac{B_{1/2}((\ell-1)/2,1/2)}{B_1((\ell-1)/2,1/2)}.
+ \inf_V\frac{i(V)}{|V|}=\alpha_{1,\ell}
+ =\frac{B_{1/2}((\ell-1)/2,1/2)}{B_1((\ell-1)/2,1/2)},
+ \qquad \sup_V\chi_f(V)=\alpha_{1,\ell}^{-1}.
 \]
-In dimension five it is $1-5/(4\sqrt 2)$, and in dimension six
-it is $1/2-4/(3\pi)$. Rational lines give the same infimum in every dimension covered here.
-In particular, some finite configurations of rational lines require
-at least nine colors in dimension five and at least fourteen in
-dimension six.
+Also $\sup_V\chi(V)=\chi_{\mathrm{ae}}(\GG_{1,\ell})$.
+Here $V$ ranges over nonempty finite sets of distinct real lines
+in $\R^\ell$, and $\chi_f$ denotes the fractional chromatic number.
+The same conclusions hold if we require the lines to be spanned
+by vectors over $\Q(\sqrt2)$, or over $\Q$ when $\ell\ge5$.
+The first four values from dimension three on are
+\[
+\begin{array}{c|cccc}
+ \ell&3&4&5&6\\ \hline
+ \alpha_{1,\ell}&1-1/\sqrt2&1/2-1/\pi&
+  1-5/(4\sqrt2)&1/2-4/(3\pi).
+\end{array}
+\]
+The ordinary chromatic number in dimension four is eight, attained
+on a finite set. In dimensions five and six there are finite
+configurations of rational lines requiring at least nine and
+at least fourteen colors, respectively.
 \end{corollary}
 \begin{proof}
-The measure of the double cap $|x_1|>1/\sqrt2$ on the unit sphere
-is the probability that $1-x_1^2<1/2$. The latter variable has
-the beta distribution with parameters $(\ell-1)/2,1/2$, by
-normalizing independent Gaussian coordinates. For $\ell=5$ use
-the density $3(1-t^2)/4$ of $x_1$ on $[-1,1]$. For $\ell=6$
-integrate $\sin^4\theta$ from $0$ to $\pi/4$ and divide by its
-integral from $0$ to $\pi/2$. For the coloring bounds take the
-ceilings of the reciprocal infima, since each color class is independent.
+For $\ell=2$ the graph consists of disjoint perpendicular pairs.
+A half-open interval of angles of length $\pi/2$ takes one line
+of each pair. In higher dimensions the transfer statements follow
+from Theorem~\ref{grass} for $\ell\ge5$ and
+Proposition~\ref{low:criterion}, with its hypothesis verified
+in Sections~\ref{low:count} and \ref{low:three}, for $\ell=3,4$.
+In dimension four its vectors have the form
+$(x_1,x_2,x_3,\sqrt2 x_4)$ with $x_i\in\Q$.
+Apply Theorem~\ref{eight:main} for the four-dimensional color
+count. The lower bound on the number of colors already holds
+on a finite set since the supremum is a finite integer.
+
+For $\ell\ge3$, the measure of the double cap
+$|x_1|>1/\sqrt2$ on the unit sphere is the probability that
+$1-x_1^2<1/2$. The latter variable has the beta distribution
+with parameters $(\ell-1)/2,1/2$, by normalizing independent
+Gaussian coordinates. This gives the stated formula by
+\cite[Corollary~4.2]{IGPBF}. In dimension three $x_1$ is uniform
+on $[-1,1]$. In dimension five its density is $3(1-t^2)/4$.
+In dimensions four and six integrate $\sin^{\ell-2}\theta$
+from $0$ to $\pi/4$ and divide by its integral from $0$ to $\pi/2$.
+For the last two coloring bounds take the ceilings of the
+reciprocal infima.
+
+For a finite graph a fractional coloring assigns nonnegative
+weights to independent sets, with sum at least one at each
+vertex. Its minimum total weight is $\chi_f$. Summing the
+constraints gives $\chi_f(V)\ge |V|/i(V)$. Conversely rotate $V$
+uniformly and take the distribution of the subset falling in a
+fixed measurable independent set of measure $a>0$.
+Dividing these probabilities by $a$ gives a fractional coloring
+of weight $1/a$. Take $a$ up to $\alpha_{1,\ell}$.
 \end{proof}
+
+In particular the finite and measurable fractional parameters
+in \cite[Eq.~(4.8)]{IGPBF} agree. In dimensions three and
+four the finite suprema are $2+\sqrt2$ and $2\pi/(\pi-2)$.
+The exact eight-color result needs more than an independent-set
+bound, since $\lceil2\pi/(\pi-2)\rceil=6$.
 
 Davies \cite{Davies} proved a finite-to-measurable comparison for
 Euclidean distance graphs. For orthogonality, Kolpakov
@@ -241,7 +285,17 @@ use compactness to choose the mixture, then realize it with equal
 weights by selecting higher digits.
 
 Section~\ref{sec:finish} proves the transfer and Grassmannian
-theorems. Section~\ref{sec:diam} applies them to diameter graphs.
+theorems for $\ell>4k$. In Section~\ref{low:local} we give a
+second transfer argument for lines. A vector in $\Q^3$ cannot
+approach a nonzero isotropic vector of the three-square form at
+two. Passing to $\Q(\sqrt2)$ permits such a vector at every
+finite place. This introduces two real spheres. Averaging over
+graphs of rotations returns us to a single sphere. The arithmetic
+counts in Sections~\ref{low:count} and \ref{low:three} use
+only pairs at different heights. Section~\ref{sec:fourcolor}
+determines the four-dimensional color count by comparing
+the octahedral colorings on neighboring hyperplanes.
+Section~\ref{sec:diam} applies the matrix theorem to diameter graphs.
 
 \section{A lattice moment estimate}\label{sec:lattice}
 
@@ -1522,6 +1576,1859 @@ This proves strictness. For $k=2$ direct integration gives
 $a_{2,\ell}=2^{-(\ell-2)/2}$.
 \end{proof}
 
+\section{Local transfer for lines in dimensions three and four}
+\label{low:local}
+
+We give a criterion for passing from counts on two different scales
+to unweighted configurations of lines. We use the following two
+choices of the dimension $m$, field $K$, ring of integers $\OO$
+and matrix $D$.
+\[
+\begin{array}{c|c|c|c}
+ m & K & \OO & D\\ \hline
+ 3 & \Q(\sqrt2)&\Z[\sqrt2]& I_3\\
+ 4 & \Q&\Z&\operatorname{diag}(1,1,1,2)
+\end{array}
+\]
+In this section $d=[K:\Q]$, $B(X,Y)=X^{\tr}DY$ on column
+vectors, and $Q(X)=B(X,X)$. Write $\iota_1,\ldots,\iota_d$
+for the real embeddings, with $\iota_1$ the given embedding.
+Let $\mathcal V_m$ be the set of lines
+$\R D^{1/2}\iota_1(X)$ with $0\ne X\in K^m$. For two such
+vectors the corresponding lines are orthogonal precisely when
+$B(X,Y)=0$ in $K$. This one equality imposes orthogonality at
+every real place.
+
+\subsection{The measures and the two-scale hypothesis}
+
+Fix the compact region
+\[
+ \Omega=\{x\in\R^m:1\le |D^{1/2}x|\le5/4,\ x_1\ge0\}^{d}
+\]
+and write $\omega$ for normalized Lebesgue measure on $\Omega$.
+In each factor of $\Omega$ use the radius $|D^{1/2}x|$ and the
+line $\R D^{1/2}x$. These coordinates determine $x$ off a null
+set. The line is uniform on $\GG_{1,m}$ and the radius has density
+proportional to $r^{m-1}$ on $[1,5/4]$, independently of the line.
+Let $\beta$ be the probability on $\Omega^2$ with all $2d$ radii
+independent with these laws, and with independent uniform
+orthogonal line pairs at the $d$ places. A uniform orthogonal pair
+is obtained by taking a uniform line and a uniform line in its
+orthogonal complement. A calculation with the real delta density
+for $B$ gives an equivalent measure with density bounded above
+and below by positive constants relative to $\beta$. Indeed the
+change to $D^{1/2}$ coordinates has constant Jacobian, and at
+radii $r,r'$ the equation is $rr'$ times the inner product of
+unit vectors. The angular density of this inner product is
+continuous and positive at zero. The restriction to hemispheres
+selects representatives of the lines.
+
+For a finite place $\mathfrak p$ put
+$P_{\mathfrak p}=\OO_{\mathfrak p}^m\setminus
+\mathfrak p\OO_{\mathfrak p}^m$. Here $\OO_{\mathfrak p}$ is the
+completed local ring. Let $\sigma_{\mathfrak p}$ be additive Haar
+measure conditioned on $P_{\mathfrak p}$, and set
+\[
+ \mathcal P=\prod_{\mathfrak p}P_{\mathfrak p},\qquad
+ \sigma=\bigotimes_{\mathfrak p}\sigma_{\mathfrak p}.
+\]
+At a single place write $q=|\OO/\mathfrak p|$, fix a
+uniformizer $\pi$ and normalize the valuation by $v_\pi(\pi)=1$. We shall use the finite positive measures
+\begin{equation}\label{low:localmeasure}
+ \lambda_{\mathfrak p}
+ =\lim_{j\to\infty} q^j\1_{\{B(X,Y)\in\pi^j\OO_{\mathfrak p}\}}
+         \,d\sigma_{\mathfrak p}(X)\,d\sigma_{\mathfrak p}(Y),
+ \qquad \Lambda=\bigotimes_{\mathfrak p}\lambda_{\mathfrak p}.
+\end{equation}
+For the last product take the product of the masses times the
+product of the normalized measures. We verify convergence and
+positivity below.
+
+Call $X\in\OO^m$ primitive if its coordinates generate $\OO$.
+Write $\iota X=(\iota_i X)_{i=1}^d$ and let $z(X)$ denote
+its finite components. For $R$ sufficiently large put
+\[
+ \mathcal X_R=\{X\in\OO^m:X\text{ primitive},\ X_1\ne0,\ \iota X/R\in\Omega\},
+ \qquad \Phi_R(X)=(\iota X/R,z(X)).
+\]
+Write $P_R$ for uniform probability on $\mathcal X_R$, also
+viewed as a probability on $\Omega\times\mathcal P$ via $\Phi_R$.
+For integers $N\to\infty$ and positive integers $t<u$ take
+\begin{equation}\label{low:scales}
+ R_t=\lfloor N^{1+(1-1/t)/5}\rfloor,\qquad
+ R=R_t,\quad M=R_u,\qquad
+ A_{R,M}(X,Y)=(RM)^d\1_{\{B(X,Y)=0\}} .
+\end{equation}
+
+\begin{proposition}[Two-scale criterion]\label{low:criterion}
+Suppose that for each fixed $t<u$, along every subsequence on which
+$0\le f_R,g_M\le1$ satisfy
+\[
+       f_R P_R\ \longrightarrow\ f(\omega\otimes\sigma),\qquad
+       g_M P_M\ \longrightarrow\ g(\omega\otimes\sigma)
+\]
+weakly, one has, with a constant $b_{t,u}>0$ independent of the
+functions and subsequence,
+\begin{equation}\label{low:input}
+ \liminf_{N\to\infty}\int A_{R,M} f_R g_M\,dP_R\,dP_M
+ \ \ge\ b_{t,u}\int f(x,z)g(y,w)\,d\beta(x,y)\,d\Lambda(z,w).
+\end{equation}
+Then
+\begin{equation}\label{low:conclusion}
+ \inf_{V\subset\mathcal V_m}\frac{i(V)}{|V|}
+       =\alpha_{1,m},\qquad
+ \sup_{V\subset\mathcal V_m}\chi(V)
+       =\chi_{\mathrm{ae}}(\GG_{1,m}),
+\end{equation}
+where $V$ ranges over nonempty finite sets of distinct lines.
+\end{proposition}
+
+The criterion uses no estimates on pairs of points in the same
+layer. In particular the constant in \eqref{low:input} may
+depend on both layer indices. Multiplicative constants from
+lattice covolumes, the real density and the normalization of the
+local measures may all be absorbed in that constant.
+
+
+\begin{lemma}\label{low:grid}
+We have $|\mathcal X_R|\asymp R^{md}$ and
+$P_R\to\omega\otimes\sigma$. Distinct points of $\mathcal X_R$
+give distinct lines. For every fixed finite set of layer indices
+the lines from different layers are disjoint for all sufficiently
+large $N$.
+\end{lemma}
+\begin{proof}
+At any fixed collection of places and precisions, count the
+cosets of the corresponding ideal lattice in $R\Omega$.
+The boundary has Lebesgue measure zero. Thus the leading terms
+are equal and the Chinese remainder theorem gives independent
+uniform residue laws. The argument also applies with a continuous
+real test function. To remove the other nonprimitive points,
+a nonzero element of $\mathfrak p$ has absolute field norm at
+least $q$. Its embedding vector therefore has maximum norm at
+least $q^{1/d}$. Packing in a box of side $O(R)$ bounds the
+number of elements of $\mathfrak p$ there by
+$O((1+R/q^{1/d})^d)$. If all coordinates lie in $\mathfrak p$,
+one is nonzero, so $q\ll R^d$. Hence at most $O(R^{md}q^{-m})$
+vectors occur for this place. Each rational prime has at most
+$d$ places above it. The sum of $q^{-m}$ converges, and the
+product of the primitive proportions $1-q^{-m}$ is positive.
+This proves the assertions on size and convergence, since
+continuous tests can be uniformly approximated by tests involving
+only finitely many residues.
+
+If two images define the same line, the vanishing of the
+$2$-by-$2$ minors at $\iota_1$ gives proportionality over $K$.
+Primitivity makes the multiplier a unit, since the coordinate
+ideals of both vectors are $\OO$. At the same scale all its
+conjugates have absolute value at most $5/4$. For
+$a+b\sqrt2\in\Z[\sqrt2]$ this gives $|b|\sqrt2\le5/4$, so
+$b=0$. In either field the unit is then $\pm1$. The first
+coordinate is strictly positive at all embeddings by definition
+of $\mathcal X_R$, so only $1$ is possible. For $R=R_t$ and
+$M=R_u$ with $t<u$, all absolute values of a multiplier from
+the first layer to the second are at least $4M/(5R)$. Their
+product would exceed one, whereas the absolute norm of a unit
+is one.
+\end{proof}
+
+\begin{lemma}\label{low:firstmoment}
+Uniformly for $M\ge R$ sufficiently large,
+\[
+   \sup_{X\in\mathcal X_R}\int A_{R,M}(X,Y)\,dP_M(Y)\ll 1.
+\]
+\end{lemma}
+\begin{proof}
+The map $Y\mapsto B(X,Y)$ sends $\OO^m$ onto the ideal
+generated by the entries of $DX$. This ideal contains
+$(\det D)\OO$ by primitivity, so the lattice of its real
+embeddings has covolume bounded above and below by positive
+constants. The real linear map on all $d$ factors has Jacobian
+on the orthogonal complement of its kernel equal to
+$\prod_i|D\iota_i X|\asymp R^d$. Thus the kernel lattice has
+covolume comparable to $R^d$ in its span. Indeed a lattice
+basis of the kernel together with lifts of a basis of the image
+forms a basis of the original lattice. Taking volumes after
+orthogonally projecting the lifts gives the asserted formula.
+
+Write $a=DX$ and fix $i$ with $a_i\ne0$. The vectors
+$a_i e_j-a_j e_i$ for $j\ne i$, multiplied by the members of
+a fixed integral basis of $\OO$, give $d(m-1)$ independent
+vectors in the kernel lattice of length $O(R)$. Independence
+follows at each embedding from the nonzero $i$th coefficient
+and across embeddings from invertibility of the embedding
+matrix of the integral basis. Their parallelepiped bounds the
+covering radius by $O(R)$ even if they span a proper sublattice.
+Disjoint interiors of the Voronoi cells therefore bound the
+number of lattice points in a ball of radius $O(M)$ by
+$O(M^{d(m-1)}/R^d)$. Dividing by $|\mathcal X_M|\asymp M^{md}$
+and multiplying by $(RM)^d$ gives the claim.
+\end{proof}
+
+\subsection{Compactness of the incidence operators}
+
+We use a finite positive measure $\lambda$ on a product of two
+probability spaces as a bilinear form, integrating $f(x)g(y)$
+against $\lambda$. Its operator acts from the second $L^2$
+space to the first. For probability marginals this is a contraction
+by Cauchy--Schwarz. We write $J$ for independent averaging, with
+the underlying probabilities specified by the spaces.
+
+\begin{lemma}\label{low:tail}
+The local measures in \eqref{low:localmeasure} exist and have
+compact operators. At a place where $D$ is invertible over
+$\OO_{\mathfrak p}$ the mass is
+\[
+     c_{\mathfrak p}=\frac{1-q^{1-m}}{1-q^{-m}},
+\]
+and $L_{\mathfrak p}=\lambda_{\mathfrak p}/c_{\mathfrak p}$
+has both marginals $\sigma_{\mathfrak p}$ and satisfies
+\[
+            \|L_{\mathfrak p}-J\|\le q^{1-m/2}.
+\]
+For $P\ge2$ let $F=\{\mathfrak p:q\le P\}$, and put
+$\sigma_{>P}=\bigotimes_{\mathfrak p\notin F}\sigma_{\mathfrak p}$.
+Then $\Lambda$ exists with positive finite mass, its marginals
+have bounded densities with respect to $\sigma$, and
+\begin{equation}\label{low:tailbound}
+  L_{>P}=\bigotimes_{\mathfrak p\notin F} L_{\mathfrak p},
+   \qquad \|L_{>P}-J_{\sigma_{>P}}\|\le P^{1-m/2}.
+\end{equation}
+Both $\Lambda$ and $L_{>P}$ have compact operators.
+\end{lemma}
+
+\begin{proof}
+At a fixed place let $K_j=q^j\1_{\{\pi^j\mid B\}}$ on the two
+primitive sets, and put $K_0=1$. The difference $K_j-K_{j-1}$
+is the sum of the $q^j-q^{j-1}$ additive characters of exact
+conductor $j$ applied to $B$. For such a character the pairing
+on $\OO_{\mathfrak p}/\pi^j$ given by multiplication and the
+character is perfect. Indeed every nonzero ideal contains the
+last nonzero ideal, on which the character is nontrivial. With
+uniform probability on the full vector space over this quotient,
+character orthogonality bounds the norm of the phase operator by
+\[
+   q^{-jm/2}\,|\ker(D\bmod\pi^j)|^{1/2}.
+\]
+For example the kernel of its product with its adjoint is
+$\1_{\{D(X-X')=0\bmod\pi^j\}}$. Restriction to primitive
+vectors with their conditional probability costs at most
+$(1-q^{-m})^{-1}$. The kernel size in the display is bounded
+independently of $j$, including at the place above two in
+dimension four. Thus the series of differences converges in
+operator norm at this place since $m>2$. The finite-rank operators
+give a compact limit. The positive measures converge weakly,
+as their masses converge and continuous product tests determine
+weak convergence. Their marginal densities are bounded, since
+$DX$ has a coordinate of valuation at most $v_{\mathfrak p}(2)$
+for primitive $X$, and likewise for $Y$. The mass is positive.
+For $X$ congruent to the first coordinate vector modulo $\pi$,
+take the second coordinate of $Y$ to be a unit and solve the
+congruence in its first coordinate. This gives a positive lower
+bound after multiplication by $q^j$.
+
+For invertible $D$ each row and column average of $K_j$ for
+$j\ge1$ is $c_{\mathfrak p}$. After an integral change of basis
+one coordinate of the second vector must vanish modulo $\pi^j$
+and the remaining $m-1$ coordinates must be primitive. Let $E_j$
+be conditional expectation on residues modulo $\pi^j$, with
+$E_0=J$. For $j\ge2$, each of the phase operators of conductor
+$j$ acts only between the ranges of $E_j-E_{j-1}$. Averaging
+the last digit on either side gives zero by primitivity of the
+other vector. For $j=1$ the constant subspace and its orthogonal
+complement are invariant for $K_1$ and its adjoint. On the
+complement of the constants the bound for $K_1-K_0$ applies.
+The norm on the $j$th difference space after normalization is
+therefore at most
+\[
+ \frac{(q^j-q^{j-1})q^{-jm/2}}{(1-q^{-m})c_{\mathfrak p}}
+   =q^{j(1-m/2)}\frac{1-q^{-1}}{1-q^{1-m}} .
+\]
+The spaces are orthogonal. Taking the supremum gives the claim.
+
+The product of the masses converges to a positive number since
+$\sum_{\mathfrak p}q^{1-m}<\infty$. All places outside $F$
+have invertible $D$. Decompose each of their spaces into the
+constants and the functions of integral zero. On every nonconstant
+tensor summand at least one factor has norm at most $P^{1-m/2}$
+and all the others have norm at most one. This proves
+\eqref{low:tailbound} first on finite products and then by
+density. Taking a larger cutoff and replacing the remaining tail
+by independent averaging gives norm approximation by compact
+operators. This also proves compactness of the full product,
+since the exceptional places form a fixed finite set.
+\end{proof}
+
+We record the conversion from unrestricted Haar measure, for
+use when a lattice count is stated before imposing primitivity.
+Let $\widetilde\lambda_{\mathfrak p}$ be given by
+\eqref{low:localmeasure} with Haar probability on all of
+$\OO_{\mathfrak p}^m$ in place of $\sigma_{\mathfrak p}$.
+The same finite-place proof gives existence. At an invertible
+place its mass is
+\[
+      (1-q^{-m})\sum_{i\ge0}q^{-(m-1)i}
+          =\frac{1-q^{-m}}{1-q^{1-m}},
+\]
+by conditioning on the minimum valuation $i$ of the entries of
+$X$. At level $j$ the conditional mass is $q^{\min(i,j)}$.
+Thus the product measure exists and
+\begin{equation}\label{low:haarconversion}
+ \left.\left(\bigotimes_{\mathfrak p}
+        \widetilde\lambda_{\mathfrak p}\right)\right|_{\mathcal P^2}
+       =\left(\prod_{\mathfrak p}(1-q_{\mathfrak p}^{-m})\right)^2
+            \Lambda,\qquad q_{\mathfrak p}=|\OO/\mathfrak p|.
+\end{equation}
+The single-place identity follows by clopen restriction, including
+at two. Apply it at finitely many places and use continuity from
+above on cylinder tests. Thus a lower estimate on the full grids
+also applies after extending the primitive weights by zero.
+Indeed the proportions of primitive points tend to
+$\prod_{\mathfrak p}(1-q_{\mathfrak p}^{-m})$ by the proof of
+Lemma~\ref{low:grid}, and the same factors occur on both sides.
+The limiting full Haar incidence has absolutely continuous
+marginals relative to product Haar probability. To see this,
+at every invertible place the marginal density is $q^i$ almost
+everywhere, and the sum of the integrals of $q^i-1$ converges
+over these places. The partial products of the densities increase
+to an integrable function with the required cylinder integrals.
+At the exceptional place the same calculation uses the minimum
+valuation of $DX$ instead, at most $i+v_\pi(2)$.
+
+\begin{lemma}\label{low:real}
+The operator of $\beta$ is compact on $L^2(\omega)$. If
+$0\le f\le1$ and $\int f(x)f(y)\,d\beta(x,y)=0$, the positive
+set of $f$ agrees up to null sets with a set containing no pair
+orthogonal at every real place. In particular its measure is at
+most $\alpha_{1,m}$. If $k$ such positive sets cover almost all
+of $\Omega$, then $k\ge\chi_{\mathrm{ae}}(\GG_{1,m})$.
+\end{lemma}
+\begin{proof}
+On the unit sphere let $T$ average over the perpendicular
+equator. It is self-adjoint by symmetry. After two steps from
+a unit vector $x$, the inner product of $x$ with the last vector
+has the distribution of a coordinate on $S^{m-2}$, since the
+first equator normal is perpendicular to $x$. Relative to the
+coordinate law on $S^{m-1}$ its density is a constant times
+$(1-s^2)^{-1/2}$, by the spherical area formula. Invariance
+under the stabilizer of $x$ therefore gives this same density
+for $T^2$ relative to uniform measure, with $s=x\cdot y$.
+The kernel is integrable in either variable uniformly in the
+other, and the tails of its bounded truncations tend to zero
+uniformly by rotation invariance. Schur's bound gives compactness
+of $T^2$, hence of $T$. Restrict to even functions, tensor over
+the real places and average independently in the radii to obtain
+compactness of $\beta$.
+
+In the interior of $\Omega^2$ the incidence equations
+$B(x_i,y_i)=0$, $1\le i\le d$, have independent differentials.
+Both projections from the incidence manifold are submersions,
+since each $x_i,y_i$ is nonzero, and $\beta$ has a smooth
+positive density there in manifold coordinates. Suppose two
+interior density points of $\{f>0\}$ were incident. In a
+manifold ball of radius $\rho$ at that pair the mass is
+comparable to $\rho^{2md-d}$. In coordinates for either
+projection the part projecting outside the positive set has
+mass at most $O(\rho^{md-d})o(\rho^{md})$. A positive mass
+of pairs would remain with both values positive. Taking
+interior density points thus gives the asserted set.
+
+Represent the region by its radii and projective directions
+off the null boundary, using Borel representatives. Take
+independent random radii and independent Haar rotations
+$U_2,\ldots,U_d$. The map on directions
+\[
+            L\longmapsto (L,U_2L,\ldots,U_dL)
+\]
+takes orthogonal pairs to pairs orthogonal in every factor.
+For a uniform $L$, averaging also over these choices gives
+the product law $\omega$. Thus the preimage of a measurable
+independent set has measure at most $\alpha_{1,m}$ for almost
+every choice, and a null exceptional set has null preimage
+for almost every choice. This proves both statements, taking
+the same choices for all the sets in a cover.
+\end{proof}
+
+
+\subsection{Two open layers at a finite place}
+\label{low:chart}
+
+In dimension three a perpendicular section of an isotropic cone
+can consist of a single line. We use full-dimensional open sets
+at every finite layer. Their incidences will approach equality
+of the transverse coordinates by two successive limits.
+
+Fix $\mathfrak p$ and abbreviate $\mathfrak o=\OO_{\mathfrak p}$,
+$v_\pi(\pi)=1$, $e=v_\pi(2)$. For every integer $b>2e$ the
+square map gives a bijection
+\begin{equation}\label{low:root}
+      1+\pi^{b-e}\mathfrak o\ \longrightarrow\
+      1+\pi^b\mathfrak o .
+\end{equation}
+Indeed to solve $(1+w)^2=1+z$ iterate $w\mapsto(z-w^2)/2$
+on $\pi^{b-e}\mathfrak o$. This is a strict contraction of the
+ball into itself. Two roots in the indicated branch have sum
+of valuation $e$, so the valuation of their difference is that
+of the difference of the squares minus $e$.
+
+At each place there is a $Z\in P_{\mathfrak p}$ with $Q(Z)=0$
+and $DZ$ primitive. In odd residue characteristic every field
+element is a sum of two squares, since the set of squares and a
+translate of its negative each have $(q+1)/2$ elements. Represent
+$-1$ in this way and put $1$ in the third coordinate and zero
+in any remaining coordinate. Lift the zero one digit at a time
+using the unit derivative in the third coordinate. In dimension
+three the only place above two has uniformizer $\pi=\sqrt2$,
+since $(2)=(\sqrt2)^2$ and $\OO/(\sqrt2)=\mathbb F_2$.
+Here one can take
+\[
+       Z=(1+2\pi,\ 2-\pi,\ \sqrt{-15})^{\tr}.
+\]
+The first two squares add to $15$, and $-15\equiv1\bmod8$
+is a square already in $\Z_2$ by \eqref{low:root} applied
+over $\Q_2$ with $b=3$. In dimension four at two take
+$Z=(1,2,\sqrt{-7},1)^{\tr}$, using the same square test.
+The last square has coefficient two.
+
+Choose $U$ with $B(Z,U)=1$ and put
+$Z^\vee=U-Q(U)Z/2$. Thus $Z^\vee$ is isotropic and
+$B(Z,Z^\vee)=1$. The orthogonal complement $W$ of this pair
+is nondegenerate of dimension $s=m-2$. Work over the local field
+when choosing this basis, allowing denominators. Fix an integer
+$c\ge 2e+2$ and an orthogonal basis of $W$, scaled by powers of
+$\pi$, giving a linear map $E$ from the coordinate space onto
+$W$ with
+\[
+ Q(Ev)=a\big(v_1^2+J_0(\widehat v)\big),\qquad
+ v=(v_1,\widehat v)\in\mathfrak o^s,\qquad a\ne0 .
+\]
+Here $J_0=0$ for $s=1$, with the last coordinate space a
+singleton. For $s=2$ put $J_0(\widehat v)=\delta v_2^2$ with
+$\delta\in\pi^c\mathfrak o$. This is achieved by first shrinking
+the first basis vector and then the second. We take them small
+enough that $E\mathfrak o^s\subset\pi\mathfrak o^m$ and
+$a Z^\vee/2\in\pi\mathfrak o^m$. Write $A=v_\pi(a)\ge0$.
+
+Use the same parameter probability at every positive integer $t$.
+It is the product of the uniform probabilities on
+\[
+ \mathcal D_{\mathfrak p}=
+ (1+\pi^c\mathfrak o)\times\mathfrak o\times\mathfrak o^s
+\]
+with coordinates $(r,h,v)$. Define
+\begin{equation}\label{low:parameter}
+ \begin{split}
+       b_t(h)&=\pi^{2ct}a(1+\pi^c h),\\
+       X_t(r,h,v)&=r\left(Z+Ev+
+                   \frac{b_t(h)-Q(Ev)}2 Z^\vee\right).
+ \end{split}
+\end{equation}
+The image $U_{\mathfrak p,t}$ is compact and open, contained
+in $Z+\pi\mathfrak o^m$. The parameter law maps to
+$\sigma_{\mathfrak p}$ conditioned on this image. In fact
+$r=B(X_t,Z^\vee)$, $Ev$ is the $W$ component divided by $r$,
+and $Q(X_t)/r^2=b_t(h)$. These formulas give a continuous
+inverse and open conditions on $X_t$. In the coordinates of the
+chosen basis the successive changes of variable have joint
+Jacobian of absolute value
+$|r^{m-1}\pi^{2ct+c}a/2|_{\mathfrak p}$, which is constant.
+Equivalently one first fixes $r$, then changes the $W$ coordinates
+by multiplication by the unit $r$, and last makes an affine change
+in $h$ of constant absolute slope. In particular no limiting
+thickness at fixed $t$ is involved.
+
+\begin{lemma}[A coupling between layers]\label{low:couple}
+Let $t<u$. In the coordinates of \eqref{low:parameter} for
+$X_t(r,h,v)$ and $X_u(r',h',w)$, restrict the incidence to
+\begin{equation}\label{low:branch}
+   v-w=\pi^{ct}z,\qquad
+   z_1\in1+\pi^{c-e}\mathfrak o,\qquad
+   \widehat z\in\mathfrak o^{s-1}.
+\end{equation}
+Relative to the product of the two conditional input laws, the
+restricted limiting incidence has mass $q^{A+(2-s)ct}$.
+After normalization it gives a coupling $\eta_{\mathfrak p,t,u}$
+of the two parameter probabilities. To sample this coupling,
+take $r,h,r',h',v,\widehat z$ independently and uniformly in
+their indicated sets. With the root in \eqref{low:root} for $b=c$,
+put
+\begin{equation}\label{low:displacement}
+ \begin{split}
+ \xi_{t,u}^2 &=
+     1+\pi^c h+\pi^{2c(u-t)}(1+\pi^c h')-J_0(\widehat z),\\
+ w&=v-\pi^{ct}(\xi_{t,u},\widehat z).
+ \end{split}
+\end{equation}
+One can equally well sample $w$ first and add the displacement
+to obtain $v$.
+\end{lemma}
+\begin{proof}
+The defining identity is
+\[
+       \frac{2 B(X_t,X_u)}{rr'}
+             = b_t(h)+b_u(h')-Q(E(v-w)).
+\]
+On \eqref{low:branch} it gives
+\[
+ B(X_t,X_u)=rr'\pi^{2ct}a
+            (\xi_{t,u}-z_1)(\xi_{t,u}+z_1)/2 .
+\]
+The last sum has valuation $e$, including in the ramified
+quadratic extension. Fix $r,h,r',h',v$. The substitution for
+$w$ costs $q^{-sct}$ relative to Haar probability in $z$ on
+$\mathfrak o^s$. For every $\widehat z$, if $j\ge 2ct+A+c-e$,
+the remaining congruence is the single ball
+$z_1\equiv\xi_{t,u}\bmod\pi^{j-2ct-A}$ inside the allowed
+branch. Thus the mass is
+\[
+       q^j q^{-sct}q^{-(j-2ct-A)}
+                 =q^{A+(2-s)ct}.
+\]
+All restrictions were clopen, so weak convergence in
+\eqref{low:localmeasure} applies. The balls shrink to the
+specified points, giving \eqref{low:displacement}. Translation
+in $\mathfrak o^s$ preserves the uniform distribution. This
+proves the marginal statements and the reverse sampling rule.
+In terms of $\lambda_{\mathfrak p}$ itself the displayed mass
+is multiplied by
+$\sigma_{\mathfrak p}(U_{\mathfrak p,t})
+ \sigma_{\mathfrak p}(U_{\mathfrak p,u})$.
+\end{proof}
+
+
+\subsection{Two successive limits at the small places}
+\label{low:limits}
+
+Fix $P\ge2$ and $F$ as in Lemma~\ref{low:tail}. Make the
+construction at all places in $F$ with one common layer index,
+allowing the local choices of $c$ and the bases to differ.
+Write $\mathcal D=\prod_{\mathfrak p\in F}\mathcal D_{\mathfrak p}$
+with its product parameter probability $\tau$, and
+$\eta_{t,u}=\bigotimes_{\mathfrak p\in F}\eta_{\mathfrak p,t,u}$.
+We use the common probability
+\[
+ \Gamma=(\omega\otimes\sigma_{>P})\otimes\tau,\qquad
+ \mathcal B_P=\beta\otimes L_{>P}.
+\]
+Here and below products of pair measures are grouped according
+to the two endpoints. Write $a_0$ for a point of the space carrying
+$\omega\otimes\sigma_{>P}$, and $\theta=(r,h,v)$ for the
+parameters at the places in $F$. For $t<u$ define
+\begin{equation}\label{low:qtu}
+ Q_{t,u}(f,g)=
+   \int f(a_0,\theta)g(a'_0,\theta')\,
+        d\mathcal B_P(a_0,a'_0)\,d\eta_{t,u}(\theta,\theta').
+\end{equation}
+For each fixed pair this is a compact operator on $L^2(\Gamma)$.
+At the places in $F$, before the parameter changes, the kernels
+are restrictions of compact operators to clopen sets, times
+finite constants. The branch in \eqref{low:branch} is a finite
+union of disjoint clopen rectangles, by reduction modulo a
+sufficiently high fixed power of $\pi$. Multiplication by the
+two rectangle indicators preserves compactness. The changes of
+variables identify the conditional probability spaces with
+the parameter spaces. The other factors are compact by
+Lemmas~\ref{low:tail} and \ref{low:real}. We use here the
+norm approximation of compact operators by finite-rank ones.
+
+Put $\mathcal C_P$ equal to the set of sequences
+$(f_t)_{t\ge1}$ with $0\le f_t\le1$ on $\Gamma$ and
+\[
+                    Q_{t,u}(f_t,f_u)=0 \qquad(t<u).
+\]
+This is a compact metrizable space in the product of the weak
+$L^2$ topologies. Indeed the order interval is weakly compact
+and metrizable, and compact operators give jointly continuous
+pairings on weakly bounded sets in these spaces. Equivalently
+one may use weak convergence of the measures $f_t\Gamma$,
+since continuous functions are dense in $L^2(\Gamma)$.
+A finite family satisfying its cross constraints extends to such
+a sequence by putting the other functions equal to zero.
+
+\begin{lemma}\label{low:diagonal}
+Let $(f_t)\in\mathcal C_P$ and suppose $f_{t_i}$ converges
+weakly in $L^2(\Gamma)$ to $f_*$ along $t_i\to\infty$. Average
+$f_*(a_0,r,h,v)$ over $r,h$ to obtain $F_*(a_0,v)$, and write
+$\tau_v$ for the $v$ marginal of $\tau$. Then
+\begin{equation}\label{low:diagonalform}
+    \int F_*(a_0,v)F_*(a'_0,v)\,
+              d\mathcal B_P(a_0,a'_0)\,d\tau_v(v)=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a finite $t$ and let $u=t_i>t$. Define $\eta_{t,\infty}$ by
+\eqref{low:displacement} at each small place, omitting the term
+containing $h'$ in the expression for the square. The variables
+$r',h'$ still have their original independent laws. The valuation
+of $\xi_{t,u}-\xi_{t,\infty}$ is
+$2c(u-t)-e$ by \eqref{low:root}. In particular, convergence is
+uniform in the parameters.
+
+We first claim that
+\begin{equation}\label{low:firstlimit}
+        \int f_t(a_0,\theta) f_*(a'_0,\theta')\,
+                        d\mathcal B_P\,d\eta_{t,\infty}=0 .
+\end{equation}
+Approximate the fixed function $f_t$ in $L^1(\Gamma)$ by a
+function between zero and one depending on $\theta$ through
+fixed residue classes. The variables in $a_0$ may still enter
+measurably. Such approximations exist
+by the increasing finite residue partitions of $\mathcal D$.
+The cost in either pairing is at most the approximation error
+by the first marginal. Use the reverse rule of
+Lemma~\ref{low:couple}, taking the second transverse variable
+$w$ first. At every place the first variable is then
+$v=w+\pi^{ct}(\xi_{t,u},\widehat z)$. For the approximating
+function we may replace $\xi_{t,u}$ by $\xi_{t,\infty}$ exactly
+for all sufficiently large $i$. There are only finitely many
+places in $F$. The integral now pairs $f_{t_i}$ with a fixed
+bounded test on its probability space, obtained by conditional
+expectation in the coupling with $\eta_{t,\infty}$. Weak convergence
+and removal of the approximation prove \eqref{low:firstlimit}.
+
+Now put $t=t_i$ in \eqref{low:firstlimit}. Approximate the fixed
+second function $f_*$ by residue tests in the same way, this time
+using the second marginal. The forward rule gives
+$w\equiv v\bmod\pi^{ct}$ at each place. Thus for large $i$ the
+second transverse coordinate in the test can be replaced by $v$.
+The variables $r',h'$ are independent of all first parameters.
+After integrating them, the first function is paired with a
+fixed bounded test. Pass to the weak limit in the first function,
+and remove the approximation in the second. The variables $r,h$
+on the first side are averaged independently as well. This is
+\eqref{low:diagonalform}.
+\end{proof}
+
+The two uses of a fixed function are important when $m=3$.
+Then $\widehat z$ has no coordinates. At the first limit the
+transverse displacement is prescribed once $h$ is given. No
+joint continuity assertion for the two varying functions at
+infinite layer indices enters the argument.
+
+\subsection{The large places and finite mixtures}
+
+For $\epsilon\ge0$ put
+\begin{equation}\label{low:alphaeps}
+ a(\epsilon)=\max\left\{\int H\,d\omega:
+     0\le H\le1,\quad \int H(x)H(y)\,d\beta(x,y)\le\epsilon\right\}.
+\end{equation}
+By Lemma~\ref{low:real} and weak compactness the maximum exists,
+and $a(\epsilon)\downarrow a(0)=\alpha_{1,m}$ as
+$\epsilon\downarrow0$. The lower bound at zero follows by
+pulling back independent sets from the first projective factor.
+
+For a sequence in $\mathcal C_P$ and a limit as in
+Lemma~\ref{low:diagonal}, let
+\[
+        H_v(x)=\int F_*((x,z),v)\,d\sigma_{>P}(z).
+\]
+By nonnegativity, for almost every $v$ the pairing against
+$\mathcal B_P$ in \eqref{low:diagonalform} is zero. Replacing
+$L_{>P}$ by independent averaging costs at most $P^{1-m/2}$
+on each such slice, by \eqref{low:tailbound}, contraction of
+$\beta$ and the bound $0\le F_*\le1$. Consequently
+\begin{equation}\label{low:slicebound}
+  \int H_v(x)H_v(y)\,d\beta(x,y)\le P^{1-m/2}
+                  \quad\text{for almost every }v .
+\end{equation}
+Taking a subsequence attaining the upper limit of the masses
+and averaging over $v$ gives
+\begin{equation}\label{low:limsup}
+  \limsup_{t\to\infty}\int f_t\,d\Gamma
+                            \le a(P^{1-m/2}).
+\end{equation}
+
+\begin{lemma}\label{low:mixture}
+For every $\epsilon>0$ there is a probability vector
+$(\rho_t)$ of finite support in the positive integers such that
+\[
+     \sup_{(f_t)\in\mathcal C_P}
+        \sum_t\rho_t\int f_t\,d\Gamma
+                             \le a(P^{1-m/2})+\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+On the compact space $\mathcal C_P$ put
+$h_t=\int f_t\,d\Gamma-a(P^{1-m/2})$. These functions are
+continuous and uniformly bounded. If the assertion fails, for
+every $l$ the convex hull of the image of $(h_1,\ldots,h_l)$
+meets $[\epsilon,\infty)^l$. Otherwise strict separation of
+this compact convex hull from the closed orthant gives a
+separating functional with nonnegative coefficients, which on
+normalization supplies the required vector. Hence for each $l$
+some probability on $\mathcal C_P$ has integral at least
+$\epsilon$ against every $h_t$ with $t\le l$. A weak subsequential
+limit has the same property for every $t$, contradicting
+\eqref{low:limsup} by the reverse Fatou inequality.
+\end{proof}
+
+
+\subsection{Sampling layers of different sizes}
+\label{low:sample}
+
+The different radii in \eqref{low:scales} give layers with
+different powers of $N$ as cardinalities. We require prescribed
+proportions of distinct lines. Retaining a fixed fraction of each
+layer would leave the largest radius dominant. We use the
+following sampling estimate, with the supremum taken after the
+samples have been drawn.
+
+For probabilities $\mu,\nu$ on finite sets and a real matrix $W$
+define
+\[
+       D_{\mu,\nu}(W)=
+          \sup_{0\le f,g\le1}\int f(x)W(x,y)g(y)\,d\mu(x)d\nu(y).
+\]
+We write $a_+=\max(a,0)$.
+
+\begin{lemma}[Sampling estimate]\label{low:samplebound}
+Let $\mu',\nu'$ be empirical measures of independent samples
+of sizes $k,l$ from $\mu,\nu$, with replacement. Then
+\[
+ \E\big(D_{\mu',\nu'}(W)-D_{\mu,\nu}(W)\big)_+
+ \le 4(k^{-1/2}+l^{-1/2})\|W\|_{L^2(\mu\otimes\nu)}.
+\]
+\end{lemma}
+\begin{proof}
+First sample only the first variable. For
+$h_g(x)=\int W(x,y)g(y)\,d\nu(y)$ we have
+$D_{\mu,\nu}(W)=\sup_g\mu((h_g)_+)$. The expected positive
+increase is bounded by $\E\sup_g|(\mu'-\mu)((h_g)_+)|$.
+Introducing an independent copy of the first sample and using
+Jensen's inequality bounds this by the expectation of the
+supremum of the absolute difference of the two sample averages.
+Exchange each pair of observations independently with probability
+one half and apply the triangle inequality. The resulting bound
+is
+\[
+       2\E\sup_g\left|k^{-1}\sum_{i=1}^k
+                   \varepsilon_i(h_g(X_i))_+\right|,
+\]
+where the $\varepsilon_i$ are independent uniform signs,
+independent of the observations.
+
+Removing the positive parts in this last display costs a factor
+at most two. To see this, bound the absolute supremum by the sum
+of the positive and negative suprema, both nonnegative because
+$g=0$ is allowed. They have the same expectation. For the
+supremum without the absolute value, condition on all signs but
+one. Writing $c_g$ for the contribution of the other signs and
+$v_g=h_g(X_i)$, the sum of the two suprema for this sign is at
+most
+\[
+ \sup_{g,g'}(c_g+c_{g'}+|v_g-v_{g'}|)
+          =\sup_g(c_g+v_g)+\sup_g(c_g-v_g),
+\]
+since $|a_+-b_+|\le|a-b|$. Repeat for each sign. Finally,
+\[
+ \sup_g\left|\sum_i\varepsilon_i h_g(X_i)\right|
+ \le\left\|\sum_i\varepsilon_i W(X_i,\cdot)\right\|_{L^2(\nu)} .
+\]
+The expectation on the right is bounded by
+$\sqrt{k}\|W\|_{L^2(\mu\otimes\nu)}$ by orthogonality of the
+signs. This proves the one-sided estimate. Condition on the first
+sample and apply the estimate to the other variable, using
+$\E\|W\|_{L^2(\mu'\otimes\nu)}
+\le\|W\|_{L^2(\mu\otimes\nu)}$.
+\end{proof}
+
+\begin{lemma}[Preservation of a lower bound]\label{low:sampletransfer}
+Let $\mu_N,\nu_N$ be finitely supported probabilities on compact
+metric spaces, converging weakly to $\mu,\nu$. Suppose $A_N$
+are matrices on their supports and $T$ is a compact operator
+from $L^2(\nu)$ to $L^2(\mu)$. Suppose that on every subsequence
+with $0\le f_N,g_N\le1$ and
+$f_N\mu_N\to f\mu$, $g_N\nu_N\to g\nu$ weakly, we have
+\begin{equation}\label{low:lower}
+       \liminf_N \int A_N f_N g_N\,d\mu_N\,d\nu_N
+                        \ge \pair{f}{Tg}.
+\end{equation}
+Let $k_N,l_N$ tend to infinity with
+\[
+        (k_N^{-1/2}+l_N^{-1/2})\|A_N\|_{L^2(\mu_N\otimes\nu_N)}
+                          \longrightarrow0.
+\]
+One can choose empirical samples of these sizes, converging to
+the same limits, for which \eqref{low:lower} holds with both
+probabilities replaced by the empirical probabilities. The
+choice can be made simultaneously for finitely many pairs of
+layers, using a single sample from each layer. If the sample
+size times the largest atom tends to zero in each layer,
+the samples may be taken to have distinct points, with a
+relative change $o(1)$ in each size.
+\end{lemma}
+\begin{proof}
+There are continuous kernels $W_b$, each a finite sum of
+products of continuous functions, whose operators for $\mu,\nu$
+approximate $T$ in norm to within $1/b$. Indeed first take
+finite-rank approximations and then use density of continuous
+functions in both $L^2$ spaces. For fixed $b$ we have
+\begin{equation}\label{low:onesided}
+           \limsup_N D_{\mu_N,\nu_N}(W_b-A_N)\le 1/b.
+\end{equation}
+Take near maximizers along a subsequence attaining the upper
+limit. Further subsequences of their submeasures converge
+weakly, with limits dominated by $\mu,\nu$. Apply
+\eqref{low:lower} and convergence for the continuous kernel.
+The norm error gives \eqref{low:onesided}.
+
+Draw samples independently between layers. For each fixed $b$,
+Lemma~\ref{low:samplebound} shows that the positive increase in
+\eqref{low:onesided} tends to zero in expectation. The empirical
+averages of any fixed continuous test differ from their original
+averages by $o(1)$ in expected absolute value. If the stated atom
+bound holds, the expected fraction of repeated observations is
+at most the sample size times the largest atom, by counting
+colliding pairs. For finitely many layer pairs, apply these
+bounds to the first $B$ approximations for each pair and the
+first $B$ members of countable uniformly dense families of
+continuous tests. For each $B$ the expected sum of these errors
+tends to zero. Choose $B$ tending to infinity sufficiently
+slowly and a realization with error tending to zero. This
+ensures weak convergence and \eqref{low:onesided} for the
+empirical probabilities for every fixed $b$.
+
+For arbitrary empirical submeasures with weak limits, use the
+empirical version of \eqref{low:onesided} and pass to the limit
+in $W_b$. The lower limit is at least $\pair{f}{Tg}-2/b$.
+Let $b$ tend to infinity. A weight on individual observations
+may be averaged over occurrences of the same point, since the
+pairing depends only on the resulting submeasures. Finally keep
+only the first occurrence of each point when distinctness is
+required. Extend submeasures of the retained samples by giving
+the omitted observations weight zero. The normalizing factors
+change by $1+o(1)$, so the same weak limits and lower bound hold.
+\end{proof}
+
+
+\subsection{Finite line configurations}
+
+\begin{proof}[Proof of Proposition~\ref{low:criterion}]
+Fix $P$, and with it the finite set $F$. In layer $t$ use the
+points of $\mathcal X_{R_t}$ for which the finite component at
+each $\mathfrak p\in F$ lies in $U_{\mathfrak p,t}$.
+Write $P_{t,N}$ for uniform probability on this layer, using
+the inverse coordinates of \eqref{low:parameter} at these
+places. Its underlying compact space now has probability
+$\Gamma$ in the limit. Indeed these are fixed clopen restrictions
+of positive probability, so Lemma~\ref{low:grid} gives
+\begin{equation}\label{low:layerlimit}
+    P_{t,N}\longrightarrow\Gamma,\qquad
+    |\supp P_{t,N}|\asymp_{P,t} R_t^{md}.
+\end{equation}
+
+We check the lower bound needed on two such layers. Suppose
+their submeasures converge to $f\Gamma$ and $g\Gamma$.
+Extending their densities by zero to the full sets
+$\mathcal X_R,\mathcal X_M$ and undoing the parameter changes
+gives weak limits multiplied by the limiting layer proportions.
+Apply \eqref{low:input} and divide by the product of these
+positive proportions. In the integral on the right retain just
+\eqref{low:branch} at every place in $F$. This is allowed by
+nonnegativity. By Lemma~\ref{low:couple} the result is
+\begin{equation}\label{low:layerbound}
+ \liminf_N\int A_{R,M} f_N g_N\,dP_{t,N}\,dP_{u,N}
+                         \ \ge\ b'_{P,t,u}\, Q_{t,u}(f,g)
+\end{equation}
+with a positive constant. More precisely one may take
+\[
+ b'_{P,t,u}
+ =b_{t,u}\left(\prod_{\mathfrak p\notin F}c_{\mathfrak p}\right)
+    \prod_{\mathfrak p\in F}
+      q_{\mathfrak p}^{A_{\mathfrak p}+(2-s)c(\mathfrak p)t},
+\]
+where $q_{\mathfrak p}$, $A_{\mathfrak p}$ and $c(\mathfrak p)$
+are the local choices $q,A,c$ above. The two input proportions
+at each place in $F$ cancel in the division. This
+is the only use of the two-scale lower estimate.
+
+For the independence ratio fix $\epsilon>0$ and a mixture from
+Lemma~\ref{low:mixture}. Write $I$ for its positive support.
+For $t\in I$ take sample sizes
+\[
+                 k_t=\lfloor\rho_t N^{13d/5}\rfloor .
+\]
+The fixed restrictions cost bounded factors in
+Lemma~\ref{low:firstmoment}. Since $A_{R,M}$ takes only the
+values $0$ and $(RM)^d$, we have
+\[
+ \|A_{R,M}\|_{L^2(P_{t,N}\otimes P_{u,N})}^2
+  =(RM)^d\int A_{R,M}\,dP_{t,N}\,dP_{u,N}
+  \ll_{P,t,u} N^{12d/5}.
+\]
+Also $k_t/R_t^{md}\ll N^{(13/5-m)d}=o(1)$. The operators in
+\eqref{low:layerbound} are compact for fixed $P,t,u$.
+Lemma~\ref{low:sampletransfer} therefore gives simultaneous
+samples with distinct points, layer proportions tending to
+$\rho_t$, and with \eqref{low:layerlimit} for the weak limits
+and \eqref{low:layerbound} for all their submeasures. By
+Lemma~\ref{low:grid} the resulting finite set $V_N$ has no
+repeated lines.
+
+Choose a largest independent subset of each $V_N$. Along a
+subsequence attaining the upper limit of the independence
+ratios, pass to a further subsequence on which the restrictions
+of the individual sample probabilities to these subsets converge
+to $f_t\Gamma$ for all $t\in I$.
+Each cross integral on the left of \eqref{low:layerbound} is
+zero. Thus the $f_t$ belong to $\mathcal C_P$ after extension
+by zero, and
+\[
+       \limsup_N\frac{i(V_N)}{|V_N|}
+          =\sum_{t\in I}\rho_t\int f_t\,d\Gamma
+          \le a(P^{1-m/2})+\epsilon .
+\]
+First let $P\to\infty$ and then $\epsilon\downarrow0$ in this
+bound for the infimum. A common random rotation of any finite
+set gives the reverse inequality.
+
+For the coloring assertion suppose every finite subset of
+$\mathcal V_m$ admits a coloring with $k$ colors. For each
+positive integer $l$ use the full restricted layers
+$1,\ldots,l$ and color their union. With $P,l$ fixed take
+$N\to\infty$ along a subsequence so that each color in each
+layer has a limiting submeasure. By \eqref{low:layerbound}
+the densities for each color extend by zero to a sequence in
+$\mathcal C_P$. In layers up to $l$ the $k$ densities sum to
+one almost everywhere. Use compactness of $\mathcal C_P^k$
+as $l\to\infty$. We obtain $k$ sequences whose densities sum
+to one in every layer, since each such condition is weakly
+closed. Take a common subsequence of layer indices tending to
+infinity along which the $k$ functions have weak limits.
+Their sum is still one. Apply Lemma~\ref{low:diagonal} and
+\eqref{low:slicebound} to the $k$ limits, choosing a common
+$v$ for which the bounds hold and the $k$ averages sum to one
+almost everywhere.
+
+Finally let $P\to\infty$ and take simultaneous weak limits of
+these $k$ averages on $\Omega$. By compactness of $\beta$ each
+limit has zero self-pairing. The sum is one almost everywhere,
+so Lemma~\ref{low:real} gives $\chi_{\mathrm{ae}}(\GG_{1,m})\le k$.
+Conversely a common random rotation of any finite configuration
+avoids the exceptional null set of a measurable cover almost
+surely. This proves \eqref{low:conclusion}.
+\end{proof}
+
+\section{Averaging on the shorter scale}\label{low:count}
+
+We retain the notation of Section~\ref{low:local}, including the
+two choices of field and form. We prove \eqref{low:input} in both
+cases. Write $r,s$ for the fixed exponents of $R,M$, respectively,
+so
+\[
+                1\le r<s<6/5,\qquad R\asymp N^r,\quad M\asymp N^s.
+\]
+We use the incidence operator
+\[
+    T_{R,M} f(Y)=\int A_{R,M}(X,Y) f(X)\,dP_R(X)
+\]
+on the larger grid. A sequence on the smaller grid is called
+weakly null if $f_R P_R\to0$ against continuous functions of the
+real and finite coordinates. We take all labels real, allowing either sign.
+The main estimate is
+\begin{equation}\label{low:null}
+  \|T_{R,M} f_R\|_{L^2(P_M)}\longrightarrow0
+   \quad\text{for uniformly bounded weakly null sequences.}
+\end{equation}
+The geometry behind this estimate depends on the dimension.
+For two independent rows in dimension four the common kernel
+still contains a plane. In dimension three, it contains just one
+line. Consider two integral vectors of size $R$ in three
+coordinates. To get a primitive common normal of size $M$, their
+cross product typically needs a common divisor of size $R^2/M$.
+We shall average over just these divisors. In particular we need
+an estimate for varying residue classes, even though weak
+convergence tests only fixed moduli.
+
+\subsection{Lattice conventions}
+
+Use the maximum of the Euclidean lengths in all real embeddings
+for size. In a fixed dimension it is equivalent to Euclidean
+length in the product space. Put
+$\Delta=\operatorname{covol}(\iota\OO)$ and
+$\rho_j=\prod_{\mathfrak p}(1-q_{\mathfrak p}^{-j})$ for $j>1$.
+Both rings in question are principal. Indeed in $\Q(\sqrt2)$
+rounding the two coefficients in the basis $1,\sqrt2$ gives
+a remainder of absolute field norm at most $1/2$, proving the
+Euclidean algorithm. Multiplication by powers of $1+\sqrt2$
+balances the two absolute values of a nonzero element, since
+one is multiplied by $1+\sqrt2$ and the other divided by this
+number. Thus every nonzero ideal of norm $A$ has a generator
+of size $O(A^{1/d})$ with every absolute value $\asymp A^{1/d}$.
+There are $O(H)$ ideals of norm at most $H$ by counting these
+generators in a box. The same balancing applied to a primitive
+vector $v$ of height $\prod_i|\iota_i v|$ shows that the number
+of lines of height at most $H$ in $K^m$ is $O(H^m)$. The height
+does not depend on the primitive representative. It is at least
+one by considering any nonzero coordinate.
+
+We use the successive minima $\lambda_1\le\cdots\le\lambda_e$
+of a rank $e$ Euclidean lattice in its span. Their product is
+comparable to the covolume by Minkowski's second theorem.
+The covering radius is at most $e\lambda_e$ by using a
+parallelepiped of independent short vectors. The number of points
+in a ball of radius $S$ centered at zero is
+$O_e(\prod_j(1+S/\lambda_j))$. Indeed one can work in the span of
+the points of the ball, say of dimension $k$. In that span the
+last minimum is at most $S$ and the covolume is
+$\gg_e\lambda_1\cdots\lambda_k$, so one may count disjoint
+fundamental cells of diameter $O_e(S)$. For a lattice stable
+under $\sqrt2$ in the quadratic case the minima occur in comparable
+pairs. From $2j-1$ real independent short vectors one can select
+$j$ independent over $K$. These and their multiples by $\sqrt2$
+are real independent after embedding, with lengths enlarged by
+at most $\sqrt2$. Here the real span of the embedded module
+generated by $j$ independent vectors has dimension $2j$, as is seen
+by taking the two embeddings of a nonzero maximal minor.
+
+\subsection{Fixed tests and the primitive sieve}
+
+Let $\beta_0$ be the real measure
+\[
+       \prod_{i=1}^d\delta(B(x_i,y_i))\,dx\,dy
+                   \quad\text{on }\Omega^2 .
+\]
+This notation means that for fixed $y$ one integrates on the
+perpendicular hyperplanes in $x$ with their Euclidean measures
+divided by $\prod_i |D y_i|$, then integrates in $y$.
+It is equivalent to $\beta$ with both density ratios bounded, as
+noted above. Put $v_\Omega=\operatorname{vol}(\Omega)$.
+
+\begin{lemma}\label{low:fixed}
+Suppose $|g_M|\le1$ and $g_M P_M\to g(\omega\otimes\sigma)$
+weakly. For every continuous $h$ on $\Omega\times\mathcal P$,
+\[
+ \int (T_{R,M}h)g_M\,dP_M
+       \longrightarrow
+ \frac{\Delta}{v_\Omega^2}\int h(x,z)g(y,w)\,
+                 d\beta_0(x,y)\,d\Lambda(z,w).
+\]
+Here and below a continuous function on a grid is evaluated at
+the corresponding $\Phi_R$ or $\Phi_M$.
+\end{lemma}
+
+\begin{proof}
+It suffices to take real continuous tests times functions of a
+fixed residue, by Lemma~\ref{low:firstmoment} and uniform
+approximation. For a primitive $Y$ let $\mathfrak c(Y)$ be the
+ideal generated by $DY$, of norm $c(Y)$. It divides $(\det D)$.
+The lattice
+\[
+     \mathcal L_Y=\{X\in\OO^m:B(X,Y)=0\}
+\]
+has real dimension $d(m-1)$. The volume computation in
+Lemma~\ref{low:firstmoment} gives exactly
+\[
+        \operatorname{covol}(\iota\mathcal L_Y)
+          =\Delta^{m-1}\frac{\prod_i |D\iota_iY|}{c(Y)} .
+\]
+Dividing the row by a generator of $\mathfrak c(Y)$ gives a
+surjective map onto $\OO$. It has a linear section, so its
+kernel reduces onto the full kernel modulo every ideal.
+
+We discard a vanishing proportion of the $Y$'s as follows.
+In dimension three declare $Y$ exceptional if
+$\lambda_1(\iota\mathcal L_Y)<M^{2/5}$, and in dimension four
+if $\lambda_1<M^{1/4}$. For a short vector in this kernel of size
+at most $U$ choose the primitive representative $v$ of its line
+balanced as above, of height $H\ll U^d$ and size $O(U)$.
+The kernel for $v$ has covolume $\asymp H$, and independent
+vectors of length $O(U)$ spanning it over the reals, by the
+construction in Lemma~\ref{low:firstmoment}. Thus the number of
+possible $Y$ for this $v$ is $O(M^{d(m-1)}/H)$.
+Summation over dyadic heights bounds the exceptional proportion
+by $O(U^{d(m-1)}/M^d)=o(1)$ in each case. In dimension three,
+if the small ball of radius $O(R)$ in $\mathcal L_Y$ spans over
+$K$ then it contains $O(R^4/M^2)$ points by the lattice bounds.
+Otherwise its primitive points satisfying our shell conditions
+represent at most one line and give at most one grid point.
+It follows that $T_{R,M}1$ is uniformly bounded in dimension
+three. In dimension four we shall prove
+$\|T_{R,M}1\|_2=O(1)$ in Lemma~\ref{low:plane}, independently
+of this lemma. Hence the exceptional $Y$ contribute $o(1)$
+also in the pairing.
+
+For the remaining $Y$ the largest minimum is $O(M^{3/5})$
+in dimension three and $O(M^{1/2})$ in dimension four.
+Both are $o(R)$. Every fixed residue sublattice therefore gives
+a Riemann sum on the slice, uniformly away from those $y$ at
+which a hyperplane is contained in a hemisphere boundary.
+Indeed the mesh, after division by $R$, tends to zero uniformly.
+On a compact set of nonexceptional directions the boundary
+neighborhoods in these slices have uniformly vanishing volume,
+by rotation into fixed hyperplanes and dominated convergence.
+The omitted directions lie in arbitrarily small neighborhoods
+of finitely many coordinate axes in one or more factors.
+Their contribution is arbitrarily small by the same bound on
+$T_{R,M}1$, Cauchy--Schwarz and Lemma~\ref{low:grid}.
+
+To impose primitivity beyond any fixed set of places, bound the
+number of nonzero points divisible by an ideal of norm $A$ by
+counting points of $\mathcal L_Y$ of size $O(R A^{-1/d})$, using
+a balanced generator. Only $A\ll R^d$ occur. In dimension three
+the bound is
+\[
+       O\left(\frac{R^4}{A^2 M^2}+\frac{R^2}{A M^{4/5}}\right).
+\]
+In dimension four it is
+\[
+       O\left(\frac{R^3}{A^3M}
+              +\frac{R^2}{A^2M^{1/2}}+\frac{R}{A M^{1/4}}\right).
+\]
+These follow by expanding the successive minima bounds, omitting
+the origin, with the pairing of minima in dimension three.
+Sum over all ideals of norm $A>H$ up to the cutoff. On dividing
+by $R^{d(m-1)}/M^d$ the resulting bounds are
+\[
+ O\left(H^{-1}+\frac{M^{6/5}\log(2R)}{R^2}\right),\qquad
+ O\left(H^{-2}+\frac{M^{1/2}}{R}
+                +\frac{M^{3/4}\log(2R)}{R^2}\right),
+\]
+respectively. The terms involving the scales tend to zero.
+The estimate with $H$ fixed and then increasing justifies the sieve.
+
+To track the constant, the total grid size is asymptotic to
+$v_\Omega R^{md}\rho_m/\Delta^m$ by Lemma~\ref{low:grid}.
+After multiplication by $(RM)^d$ the continuous slice sum
+divided by that size has density
+$\Delta c(Y)/(v_\Omega\rho_m)$ relative to the indicated
+hyperplane measures with the factors $1/|D y_i|$.
+At each finite place we integrate over the kernel of the
+primitive row with its Haar probability, restricting $X$ to
+primitive vectors. This is exactly the conditional integration
+in \eqref{low:localmeasure} after multiplying by
+$q^{v_\pi(\mathfrak c(Y))}/(1-q^{-m})$.
+Indeed the congruence loses $v_\pi(\mathfrak c(Y))$ digits
+when the row is divided by its common factor.
+The product of these factors is $c(Y)/\rho_m$.
+For a fixed modulus the resulting finite-place integrals depend
+on finitely many digits of $Y$ since the lost precision is bounded.
+Outside this modulus and the places dividing $\det D$ the mass
+is constant. The real slice integrals are continuous away from
+the excluded directions. Thus we may apply weak convergence
+in $Y$, which supplies the remaining factor $1/v_\Omega$.
+This proves the formula.
+\end{proof}
+
+\begin{proposition}\label{low:reduce}
+Estimate~\eqref{low:null} implies the two-scale criterion
+\eqref{low:input}. In fact the formula of Lemma~\ref{low:fixed}
+holds for all the sequences in that criterion, with $f_R,f$
+in place of $h$ on the two sides.
+\end{proposition}
+\begin{proof}
+Choose continuous $0\le h_j\le1$ tending to $f$ in
+$L^1(\omega\otimes\sigma)$. For each fixed $j$ the formula
+holds, and its right side tends to the desired integral since
+the marginals have bounded densities. By a diagonal choice let
+$j=j(N)$ increase so slowly that the fixed-test errors tend to
+zero and $h_{j(N)}P_R$ converges weakly to $f(\omega\otimes\sigma)$.
+For the second requirement use the first $j$ elements of a countable
+dense family of continuous tests. Now $f_R-h_{j(N)}$ is weakly
+null. Apply \eqref{low:null} and Cauchy--Schwarz.
+\end{proof}
+
+\subsection{The common kernel plane in dimension four}
+
+\begin{lemma}\label{low:plane}
+In dimension four $\|T_{R,M}1\|_2\ll1$, and
+\eqref{low:null} holds.
+\end{lemma}
+\begin{proof}
+We may assume $|f_R|\le1$. In the squared norm extend the outer
+sum to all $Y\in\Z^4$ with weight $C\exp(-\pi|Y/M|^2)$,
+which dominates the indicator of the shell. The square makes this
+legitimate even for signed inputs. Up to a bounded positive factor
+we have to estimate
+\begin{equation}\label{low:fourgram}
+ \int f_R(X)f_R(X')\,\frac{R^2}{M^2}
+       \sum_{Y\in L}\exp(-\pi |Y/M|^2)\,dP_R(X)\,dP_R(X'),
+\end{equation}
+where $L$ is the integral kernel of the rows $DX,DX'$.
+Dependent pairs are identical by Lemma~\ref{low:grid}.
+Their integral is $O(M/R^3)$: the lattice in a single
+hyperplane has covolume $\asymp R$ and covering radius $O(R)$,
+so the Gaussian sum is $O(M^3/R)$.
+
+For independent rows let $H$ be the covolume of $L$ and
+$\lambda$ its shortest nonzero length. The saturated row lattice
+has the same covolume, and
+\[
+     H=\frac{|DX\wedge DX'|}{g},\qquad
+     g=\gcd\big((DX\wedge DX')_{ij}:i<j\big).
+\]
+Indeed the wedge of a basis of the saturated lattice is primitive
+by Smith normal form, and its Hodge dual is the primitive
+bivector of the integral kernel, up to sign. In the kernel plane
+we have
+\[
+  \sum_{Y\in L}\exp(-\pi |Y/M|^2)
+     =\frac{M^2}{H}+O(1+M/\lambda).
+\]
+To see this, take the parallel lines in the direction of a shortest
+vector, at spacing $H/\lambda$. On each line the sum along it,
+after removing the perpendicular Gaussian factor, is
+$M/\lambda+O(1)$ uniformly in the offset, by the integral test
+on the two sides of the maximum. The sum of the perpendicular
+factors is $M\lambda/H+O(1)$ by the same test.
+Now $\lambda^2\ll H$, which proves the estimate.
+
+For $1\le u\le R$, the probability of an independent pair with
+$\lambda\le u$ is $O(u^2/R^2)$. Sum over primitive vectors
+$Y$ of length $\le u$. For length $\asymp v$ the probability
+that one row annihilates $Y$ is $O(1/(Rv))$ by the hyperplane
+count, and there are $O(v^4)$ vectors at that dyadic scale.
+Thus the expectation of $1/\lambda$ on independent pairs is
+$O(1/R)$, giving a total error
+$O(R/M+R^2/M^2)=o(1)$ in \eqref{low:fourgram}.
+
+We also need
+\begin{equation}\label{low:fourheight}
+   \PP\{X,X'\text{ independent},\ H\le h\}\ll h^2/R^4 .
+\end{equation}
+There are $O(h^4)$ rational planes of height at most $h$ in
+$\R^4$. Choose a shortest primitive vector of length
+$\asymp v\ll\sqrt h$ in the plane lattice and complete it to a
+basis. Reduce the component of the second vector along the first
+to absolute value at most the first length. The orthogonal component
+has length $O(h/v)$. Counting integer points by unit cubes gives
+$O(v^4\cdot v(h/v)^3)$ choices. Summing over dyadic $v$ proves
+the plane count. For a row plane of height $\asymp H$ containing
+two independent vectors of size $O(R)$ the number of possible rows
+is $O(R^2/H)$ by the lattice bounds. Square this count, sum over
+dyadic heights and divide by $|\mathcal X_R|^2\asymp R^8$
+to get \eqref{low:fourheight}.
+
+Consequently the remaining kernel $R^2/H$ has bounded mean,
+and its integral on $H<R^2/J$ is $O(1/J)$. This proves the
+norm bound for the constant input. For a weakly null input
+replace $g$ by $\gcd(g,\lfloor J\rfloor!)$ and replace
+$|D(X/R)\wedge D(X'/R)|^{-1}$ by its minimum with $J$,
+extending that minimum continuously at zero. Their product is
+a bounded continuous test on the two copies of the limiting
+space, at fixed $J$. On independent pairs it is no larger than
+the required kernel, and differs from it only when
+$H\ll R^2/J$, since $|DX\wedge DX'|\ll R^2$.
+Dependent pairs have vanishing mass at fixed $J$.
+The integral against the product of two weakly null measures
+tends to zero by uniform approximation by separated continuous
+tests. Let $J\to\infty$ to conclude.
+\end{proof}
+
+\section{Averages over the divisors of a cross product}
+\label{low:three}
+
+Throughout this section $m=3$, $K=\Q(\sqrt2)$ and $D=I_3$.
+Write $L=R^2/M$, which tends to infinity, while $L/R$ tends
+to zero as a negative power of $N$. We use coefficient
+coordinates in the basis $1,\sqrt2$ to identify $\OO^3$
+with $\Z^6$. Their absolute sizes are bounded by a fixed
+multiple of the largest size of the real embeddings, and conversely.
+For an ideal $\mathfrak m$ let $\mathcal D(\mathfrak m)$ be the
+subgroup of $\R^6/\Z^6$ of additive characters trivial on
+$\mathfrak m^{\oplus 3}$, where the superscript denotes three coordinates.
+Equivalently these are the characters of
+$(\OO/\mathfrak m)^3$. Write
+\[
+      \widehat f_R(\theta)=
+       \int f_R(X)\exp(2\pi i\,\theta\cdot X)\,dP_R(X)
+\]
+in coefficient coordinates. We will use a large sieve estimate
+in which the denominator can exceed $\sqrt R$. Some of the
+frequencies can occur for a positive proportion of all the
+moduli. We first identify these frequencies.
+
+\begin{lemma}\label{low:average}
+Let $\mathfrak b$ be a fixed nonzero integral ideal.
+If $f_R$ is uniformly bounded and weakly null, then for every
+fixed $C>0$,
+\begin{equation}\label{low:freq}
+ \frac1{L^2}\sum_{\substack{a\in\OO\setminus\{0\}\\
+                   |\iota_i a|\le CL,\ i=1,2}}
+        \ \sum_{\alpha\in\mathcal D((a)\mathfrak b)}
+                |\widehat f_R(\alpha)|^2\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recall that $R$ in \eqref{low:scales} is an integer.
+Divide the torus into cubes of side $1/R$. We have
+\begin{equation}\label{low:squares}
+     \sum_Q\sup_{\theta\in Q}|\widehat f_R(\theta)|^2=O(1).
+\end{equation}
+Indeed for a differentiable function on an interval of length
+$1/R$ the squared supremum is bounded by twice $R$ times
+its squared integral norm plus twice $R^{-1}$ times the squared
+integral norm of its derivative, by averaging the fundamental
+theorem of calculus and using Cauchy--Schwarz. Iterate in the
+six coordinates and sum. Each integral of a squared mixed
+derivative of order $j$ is $O(R^{2j-6})$ by Parseval, since
+there are $O(R^6)$ coefficients, each $O(R^{-6})$, at
+frequencies of size $O(R)$.
+
+Let $B$ be the norm of $\mathfrak b$. Multiplication by $a$
+on coefficient vectors is an integral matrix $M_a$ of size
+$O_C(L)$ in operator norm. Since $B\in\mathfrak b$,
+\[
+                 B M_a^{\tr}\alpha\in\Z^6
+       \qquad(\alpha\in\mathcal D((a)\mathfrak b)).
+\]
+Thus at most one such $\alpha$ lies in a given cube for each
+$a$, since $L/R\to0$ and $M_a$ is invertible over $\R$.
+
+Fix $\eta>0$. Suppose a cube of center $\theta$ occurs for at
+least $\eta L^2$ different $a$. We show that $\theta$ is within
+$O_\eta(1/R)$ of a rational vector of denominator $O_\eta(1)$.
+Constants may also depend on $\mathfrak b,C$.
+For every such $a$ we have
+\[
+       \|B M_a^{\tr}\theta\|_{\R^6/\Z^6}\ll L/R,
+\]
+using distance in the maximum norm. Write $a=u+v\sqrt2$.
+Fix one $v$ giving $\gg_\eta L$ distinct integers $u$ in
+an interval of length $O(L)$. Since $M_a=uI+vM_{\sqrt2}$,
+there is a vector $\gamma$ such that all these $u$ satisfy
+\[
+          \|u B\theta+\gamma\|_{\R^6/\Z^6}\le\tau,\qquad
+          \tau=C' L/R .
+\]
+Two of them have a positive difference $q=O_\eta(1)$.
+Consequently $qB\theta$ has a representative with all coordinates
+at most $2\tau$ in absolute value. Let $\delta$ be the largest
+of these absolute values. If $\delta>0$, count in that coordinate
+along each residue class of $u\bmod q$. The lifted progression
+has step of magnitude $\delta$ and meets $O(1+L\delta)$ intervals
+of radius $\tau$ about integers. Each interval contains
+$O(1+\tau/\delta)$ terms. Hence
+\[
+     L\ll_\eta(1+L\delta)(1+\tau/\delta).
+\]
+As $\delta\le2\tau=o(1)$ this implies $\delta\ll_\eta\tau/L$.
+The same bound holds if $\delta=0$. This proves the assertion.
+
+There are $O_\eta(1)$ cubes of this kind. On all of them
+$\widehat f_R=o_\eta(1)$ uniformly. In fact the rational
+part is a fixed finite residue character from a finite list,
+and the remaining exponential is a continuous function of $X/R$
+with its frequency in a fixed compact set. Uniformity follows
+by a finite net and the bounded masses. These cubes contribute
+$o_\eta(1)$ to \eqref{low:freq}. Every other cube contributes
+at most $\eta$ times its term in \eqref{low:squares}. Let
+$\eta\downarrow0$.
+\end{proof}
+
+\subsection{The common divisor and the two real angles}
+
+For independent $X,X'$ put $w=X\times X'$ and let
+$\mathfrak g(w)$ be the ideal generated by its three coordinates.
+Write $D_w$ for its absolute norm. We say an ideal divides $w$
+if all three coordinates lie in it. All probabilities below
+refer to two independent samples from $P_R$. Dependence of vectors
+in the geometric sense is always over $K$.
+
+\begin{lemma}\label{low:gcd}
+For $T\ge1$,
+\[
+   \PP\{w\ne0,\ D_w\ge T\}\ll T^{-1}.
+\]
+For every integral ideal $\mathfrak m$ of norm $D_0\le R^2$,
+\[
+             \PP\{\mathfrak m\text{ divides }w\}\ll D_0^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+The primitive normal $v=w/a$ with $(a)=\mathfrak g(w)$ has
+height $H\ll R^4/T$ on the first event. At height $\asymp H$
+there are $O(H^3)$ lines. Its perpendicular lattice contains
+$X,X'$ and their $\sqrt2$ multiples, four independent vectors
+of size $O(R)$. Thus the number of grid points in this lattice
+is $O(R^4/H)$. The number of ordered pairs for this height
+range is $O(R^8 H)$. Summing the geometric series in $H$ and
+dividing by $|\mathcal X_R|^2\asymp R^{12}$ proves the first
+bound.
+
+Fix $X$. Its coordinates generate the unit ideal. Modulo
+$\mathfrak m$ choose a linear form $\ell$ with $\ell(X)=1$.
+If $w$ vanishes modulo $\mathfrak m$ then
+$X'=\ell(X')X$ there, by taking a linear combination of the
+minors. There are at most $D_0$ such residue vectors.
+Each residue lattice has cells in real coordinates of volume
+$\asymp D_0^3$ and diameter $O(\sqrt{D_0})$, by using a
+balanced generator. Each therefore contributes $O(R^6/D_0^3)$
+points, which proves the second bound.
+\end{proof}
+
+\begin{lemma}\label{low:angles}
+Let $W$ be a bounded continuous function supported where the
+two real lengths of a vector in $(\R^3)^2$ lie in a fixed
+compact subinterval of $(0,\infty)$. For $0<\epsilon<1$,
+\[
+ \limsup_{N\to\infty} L^2
+ \sum_{\substack{0\ne a\in\OO\\\min_i|\iota_i a|<\epsilon L}}
+ \int\1_{\{(a)\text{ divides }w\}}\,
+       |W(\iota(w/a)/M)|\,dP_R(X)\,dP_R(X')\ll_W\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Only $|a_i|\le CL$ occur, where $a_i=\iota_i a$.
+Write $A=|a_1a_2|$ and $\delta_i=|a_i|/L$.
+For each $X$, in the $i$th real embedding the normalized vector
+$\iota_i X'/R$ must be in a bounded region within distance
+$O(\delta_i)$ of the line through $\iota_i X$. This follows
+from the upper support bound on the cross product and the
+lower bound on $|\iota_i X|/R$. The cell argument in
+Lemma~\ref{low:gcd}, now enlarging each tube by $O(\sqrt A/R)$,
+bounds the integral by
+\[
+          O_W\left(A^{-2}
+               \prod_{i=1}^2(\delta_i+\sqrt A/R)^2\right).
+\]
+Using $(u+v)^2\le2(u^2+v^2)$ and the boundedness of the
+$\delta_i$, this is
+$O_W(L^{-4}+1/(A R^2)+R^{-4})$.
+There are $O(\epsilon L^2+L+1)$ elements in the indicated
+strips by the fixed lattice cell bound. Also
+$\sum_{|a_i|\le CL,\ a\ne0}1/A\ll\log^2(2L)$, since there
+are $O(\log(2L))$ generators in this box of each ideal, by the
+geometric spacing of the absolute values of units, and $O(H)$
+ideals of norm at most $H$. For the spacing, any unit with both
+absolute values at most $5/4$ is $\pm1$, as in
+Lemma~\ref{low:grid}. Multiplication by $L^2$ and summation
+give the result since $L/R$ decays by a power.
+\end{proof}
+
+\subsection{Completion of the three-dimensional estimate}
+
+\begin{proposition}\label{low:null3}
+Estimate~\eqref{low:null} holds in dimension three.
+\end{proposition}
+\begin{proof}
+Take $|f_R|\le1$. Enlarge the outer sum defining the squared
+norm by summing over all primitive $Y$ with weight $W(\iota Y/M)$,
+where $W$ is nonnegative, as in Lemma~\ref{low:angles}, and
+at least one on $\Omega$. On expanding the square, the diagonal
+terms have total contribution
+\[
+         O\left(R^{-6}(RM)^4 M^{-6} M^4/R^2\right)=O(L^{-2}).
+\]
+Indeed the kernel for a fixed $X$ has $O(M^4/R^2)$ points in
+the support, as in Lemma~\ref{low:firstmoment}. Proportional
+grid points coincide. Otherwise every primitive normal is
+$Y=w/a$ with $(a)=\mathfrak g(w)$, exactly once as $a$ ranges
+over generators. Apart from a bounded factor coming from the
+size of the outer grid, the remaining expression is therefore
+\begin{equation}\label{low:gram3}
+ L^2\int f_R(X) f_R(X')
+     \sum_{\substack{a\ne0\\(a)=\mathfrak g(w)}}
+             W(\iota(w/a)/M)\,dP_R(X)\,dP_R(X').
+\end{equation}
+Here the inner sum is taken as zero at $w=0$.
+
+By Lemma~\ref{low:angles} we may retain just
+$\epsilon L\le |a_i|\le CL$ at a limiting cost $O_W(\epsilon)$.
+In this region each ideal has $O_\epsilon(1)$ generators.
+By inclusion and exclusion replace the ideal equality by
+\[
+    \sum_{\substack{\mathfrak b:\ \operatorname{Nm}\mathfrak b\le E\\
+                       (a)\mathfrak b\text{ divides }w}}
+                      \mu(\mathfrak b),
+\]
+where the ideal Möbius function is zero on nonsquarefree
+ideals and $(-1)^j$ on a product of $j$ distinct primes.
+We give the error estimate since divisibility is not uniform
+over arbitrarily large moduli. With $A=|a_1a_2|$ and
+$B=\operatorname{Nm}\mathfrak b$, the omitted terms for which
+$AB\le R^2$ have absolute contribution, by Lemma~\ref{low:gcd},
+at most
+\[
+      O_W\left(L^2\sum_a A^{-2}
+                            \sum_{\mathfrak b:B>E}B^{-2}\right)
+                    =O_{\epsilon,W}(1/E).
+\]
+For $AB>R^2$ and $w\ne0$, necessarily $D_w>R^2$, whereas
+$D_w\ll R^4$ by taking one nonzero minor. The number of possible
+divisor pairs per such $w$ is $O_\epsilon(R^{o(1)})$.
+Indeed the square of the number of ideal divisors of an ideal
+of norm $D_w$ bounds the number of pairs of ideals, and for any
+$\gamma>0$ the factors $(j+1)^2$ for prime powers of exponent
+$j$ are bounded by $q^{\gamma j}$ except at finitely many
+small primes, at which a fixed additional constant suffices.
+Thus this part costs $O_\epsilon(L^2 R^{-2+o(1)})=o(1)$ by the
+first bound of Lemma~\ref{low:gcd}. The test at $w=0$ vanishes.
+
+Fix a remaining $\mathfrak b$. The function
+$W(\iota(w/a)/M)$ is a continuous function of
+$\iota X/R,\iota X'/R$ and $(a_1/L,a_2/L)$ on the indicated
+compact domain, since $R^2=LM$. Approximate it uniformly by
+finite sums of products of three continuous functions in
+these variables separately. The total error after multiplication
+by $L^2$ is at most a fixed multiple of the uniform error, by
+the second bound of Lemma~\ref{low:gcd}. In this application
+$AB\asymp_{\epsilon,\mathfrak b}L^2=o(R^2)$, and that bound
+also includes $w=0$. It suffices to use one separated product.
+Absorb the first two functions in the two copies of $f_R$,
+obtaining bounded weakly null functions $u_R,v_R$.
+
+Set $\mathfrak m=(a)\mathfrak b$ and $D_0=AB$.
+On the primitive residue vectors modulo $\mathfrak m$ the matrix
+of the relation $w=0\bmod\mathfrak m$ has row and column sums
+at most $D_0$, as in Lemma~\ref{low:gcd}. Its $\ell^2$ norm is
+therefore at most $D_0$. Apply this to the masses of
+$u_R P_R,v_R P_R$ on the residue classes. By finite Parseval
+the squared norm of the first mass vector is
+$D_0^{-3}\sum_{\alpha\in\mathcal D(\mathfrak m)}
+|\widehat u_R(\alpha)|^2$, and likewise for the second. Hence, writing $S(u)=\big(\sum_{\alpha\in\mathcal D(\mathfrak m)}|\widehat u_R(\alpha)|^2\big)^{1/2}$ and defining $S(v)$ similarly,
+\[
+ \left|\int u_R(X)v_R(X')\1_{\{\mathfrak m\text{ divides }w\}}\,
+                  dP_R(X)dP_R(X')\right|
+ \le D_0^{-2} S(u)S(v).
+\]
+The third continuous factor is bounded. Since
+$L^2D_0^{-2}\ll_{\epsilon,\mathfrak b}L^{-2}$,
+Cauchy--Schwarz in $a$ and Lemma~\ref{low:average} give $o(1)$.
+Let the approximation error tend to zero, then $E\to\infty$,
+then $\epsilon\downarrow0$ in \eqref{low:gram3}. This proves
+the estimate.
+\end{proof}
+
+Together, Lemma~\ref{low:plane} and
+Proposition~\ref{low:null3} verify the hypothesis of
+Proposition~\ref{low:reduce}. Proposition~\ref{low:criterion}
+therefore gives \eqref{low:conclusion} in both dimensions.
+
+\section{The chromatic number of orthogonality on real projective three-space}\label{sec:fourcolor}
+
+An independent set of projective points contains no two orthogonal
+lines. We use the angle metric $d([x],[y])=\arccos|\langle x,y\rangle|$
+with unit representatives, and invariant probability measure $\mu$.
+Write $H_x$ for the projective hyperplane perpendicular to $x$.
+
+\begin{theorem}\label{eight:main}
+The least number of measurable independent sets covering almost
+all of $\mathbb {RP}^3$ is eight. The same number is necessary for
+a cover of a comeagre subset by independent sets with the Baire
+property. Eight Borel independent sets cover the entire space.
+\end{theorem}
+
+In the rank-one projector embedding $[x]\mapsto xx^{\mathsf T}$,
+the squared distance is $2-2\langle x,y\rangle^2$.
+OpenAI \cite[Theorem~1.1 and Lemma~2.4]{EightOpen} proved that
+ten sets of strictly smaller diameter do not cover this compact
+space. An independent set may still have diameter $\sqrt2$ as
+a supremum. Kolpakov \cite{KolReal} observed that any finite
+selection admits eight colors for pairs at the original diameter
+by choosing generic axes. We give a Borel version on the whole
+space. The lower bound below applies to a measurable cover of a
+set of full measure and hence, by our transfer, to ordinary colorings.
+
+The double-cap theorem \cite{IGPBF} gives the maximum independent
+measure $1/2-1/\pi$. Its reciprocal rounds up to six. For a finite example at
+this bound, Prakash \cite[Appendix~I]{Prakash} reports chromatic
+number six for the sixty lines of Waegell and Aravind.
+The further obstruction comes from varying the normal of a projective
+plane. If three open colors accumulate at the normal, those colors
+are absent from the plane. With seven available colors, the other
+four must then follow the octahedral pattern of Holmsen and Lee
+\cite[Theorem~1]{EightHL} whenever their union is dense on the plane.
+We shall find a connected family of normals and compare the frames
+of nearby sections. First we give a reduction to open sets.
+
+\subsection{From a measurable coloring to open independent sets}
+
+\begin{lemma}\label{eight:open}
+Let $M=\mathbb {RP}^{n-1}$, $n\ge3$. If $k$ measurable independent
+sets cover a conull subset of $M$, there exist $k$ pairwise disjoint
+open independent sets whose union is dense in $M$. The same conclusion
+holds for a cover of a comeagre subset by $k$ independent sets with
+the Baire property.
+\end{lemma}
+
+\begin{proof}
+In the Baire case partition the covered set by assigning overlaps
+to the first available color. Replace each class by an open set
+equal to it modulo a meagre set. The resulting sets are disjoint
+and have dense union. Both projections of the space of orthogonal
+pairs onto $M$ are open submersions. The inverse image of a meagre
+set under either projection is meagre. Hence an orthogonal pair in
+one open set would yield such a pair in the original class.
+
+For the measurable case the local argument below extends the
+construction in \cite[Section~3]{EightNoel} and
+\cite[Lemmas~2 and~4]{EightTol}. We first impose an order on the
+colors so that in every open region one color is constrained by all
+the preceding ones.
+
+Take a disjoint Borel partition of a conull set by independent sets
+$A_1,\ldots,A_k$, passing to Borel subsets of full measure if needed.
+Write $Tg(x)$ for the average of $g$ on $H_x$.
+For $j=1,\ldots,k$, process the indices $i=j+1,\ldots,k$ in turn.
+At each step move from the current $A_i$ to the current $A_j$ all
+points $x$ where $T\mathbf 1_{A_j}(x)=0$.
+Each class retains zero internal incidence, that is,
+$\int\mathbf 1_{A_i} T\mathbf 1_{A_i}\,d\mu=0$.
+Indeed the moved part had zero internal incidence and has zero
+cross incidence with its new class by symmetry of the uniform
+orthogonal-pair law. Membership only moves to smaller indices.
+After processing $j$, every point still at a larger index sees
+$A_j$ in positive hyperplane measure, and $A_j$ is now fixed.
+Consequently in the final partition
+\begin{equation}\label{eight:priority}
+ x\in A_i\quad\Longrightarrow\quad
+ T\mathbf 1_{A_j}(x)>0\quad (j<i).
+\end{equation}
+
+We can restore pointwise independence by keeping just the
+ambient density-one points in each class, as in
+\cite[Lemma~3.1]{IGPBF}. Indeed two orthogonal density-one
+points would both stay in that class with probability tending to
+one under a uniform rotation in a shrinking ball about the identity.
+The evaluation maps are submersions, so each marginal is supported
+in a ball of radius $O(\varepsilon)$ and has density
+$O(\varepsilon^{1-n})$ for rotations in a ball of radius
+$\varepsilon$. This contradicts zero incidence, since each such
+rotation law is absolutely continuous with respect to Haar measure.
+The null changes preserve \eqref{eight:priority} almost everywhere
+by Fubini.
+
+Put $C_i=\operatorname{supp}(\mathbf 1_{A_i}\mu)$ and
+$N(C_i)=\bigcup_{z\in C_i} H_z$. This union is compact.
+We claim that the sets $C_i\setminus N(C_i)$ together are dense.
+Let $O$ be an open ball and take the largest $i$ for which
+$\mu(O\cap A_i)>0$. Choose $x\in O\cap A_i$ satisfying
+\eqref{eight:priority}. Suppose that $p\in C_i\cap H_x$.
+For each $j<i$, choose $z_j\in A_j\cap H_x$ different from $p$.
+Such choices exist by positive hyperplane measure and $n\ge3$.
+
+For $p'$ near $p$ we sample $u\in H_{p'}$ near $x$, followed by
+$w_j\in H_u$ near $z_j$ for all $j<i$. More precisely, use smooth
+local coordinates $u=u(p',s)$ and $w_j=w_j(u,t_j)$ in these
+hyperplanes, with $s,t_j\in\mathbb R^{n-2}$, zero parameters giving
+$x,z_j$ at the original flag. For fixed $p'=p$, each map
+$(s,t_j)\mapsto w_j(u(p,s),t_j)$ has rank $n-1$ at zero.
+The $t_j$ variables span the tangent space to $H_x$ at $z_j$.
+Using local unit lifts, the remaining component satisfies
+\[
+ \langle x,\dot w_j\rangle=-\langle\dot u,z_j\rangle,
+ \qquad \dot u\in\{x,p\}^{\perp}.
+\]
+Here the right side can be nonzero, since $z_j$ is perpendicular to
+$x$ and is distinct from $p$ in projective space.
+
+Take the parameters independently uniform in cubes of side
+$2\varepsilon$ centered at zero. Uniformly for $d(p',p)<\varepsilon$,
+each $w_j$ lies within $O(\varepsilon)$ of $z_j$ and has density
+$O(\varepsilon^{1-n})$ relative to $\mu$. To see the density bound,
+fix the unused variables in a nonsingular $(n-1)$-variable minor
+and apply the inverse function theorem with parameters on a fixed
+small chart. The Jacobian stays bounded away from zero there.
+Since $z_j$ is a density point, all the events $w_j\in A_j$ hold
+simultaneously with probability tending to one.
+
+For small $\varepsilon$, $u$ always lies in $O$. Almost every
+$p'$ has the property that almost every point of $O\cap H_{p'}$
+has a color at most $i$, by the choice of $i$ and the orthogonal-pair
+law. Choose such a $p'\in A_i$ with $d(p',p)<\varepsilon$, possible
+because $p\in C_i$. The conditional distribution of $u$ is absolutely
+continuous on $H_{p'}$. We may therefore take $u$ with a color at most
+$i$ while all $w_j$ have their indicated colors. Its orthogonality to
+$p'$ excludes color $i$ and its orthogonality to the $w_j$ excludes
+every earlier color. This proves the claim, including the case $i=1$.
+
+For each $x\in C_i\setminus N(C_i)$ take the open ball of radius
+$d(x,N(C_i))/3$. Their union $D_i$ is independent. For any two
+centers $x,y$ at this index, both radii are at most
+$(\pi/2-d(x,y))/3$, using $d(x,H_y)=\pi/2-d(x,y)$.
+Finally replace $D_i$ by $D_i\setminus\bigcup_{j<i}\overline{D_j}$.
+Only points on the finitely many boundaries can be lost from
+the union, which remains dense.
+\end{proof}
+
+\subsection{Common boundary continua and their polar sections}
+
+We use two elementary facts about compact metric spaces. A component
+is the intersection of its clopen neighborhoods. Indeed if that
+intersection were separated by disjoint open sets, compactness would
+place a clopen neighborhood inside their union, where the separation
+would give a smaller clopen neighborhood omitting part of the
+intersection. Thus a totally disconnected compact space has finite
+clopen partitions of arbitrarily small mesh. Also, every nonempty
+relatively open subset of a nondegenerate continuum contains a
+nondegenerate subcontinuum. To see this, center a small closed ball
+in the subset and keep some point of the continuum outside the ball.
+The component of the center in the intersection with the closed ball
+meets its boundary. Otherwise it has a clopen neighborhood in that
+intersection missing the boundary, giving a nontrivial clopen set
+in the original continuum. Here a continuum means a compact
+connected set and nondegenerate means having at least two points.
+
+\begin{lemma}\label{eight:triple}
+Suppose finitely many closed sets $K_i$ cover $\mathbb {RP}^3$
+and each $K_i$ misses some projective hyperplane $H_{a_i}$.
+Some three distinct $K_i$ have a nondegenerate continuum in common.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the union of all triple intersections. If $L$ contains
+a nondegenerate continuum, one triple intersection contains a
+nonempty relatively open part of this continuum by the Baire theorem,
+which suffices by the preceding observation. Otherwise $L$ is
+totally disconnected. Partition it into finitely many disjoint compact
+pieces, each inside an affine chart. On $S^3$ there is a continuous
+odd real function $h$ with no zeros above $L$. Indeed take disjoint
+open neighborhoods of the pieces inside their charts. For each
+neighborhood multiply the linear form defining the chart by a
+continuous cutoff supported in the neighborhood and equal to one on
+the piece, lifting the cutoff to $S^3$, and add.
+
+Slightly enlarge the $K_i$ to open sets, still missing $H_{a_i}$
+respectively, so that all triple intersections lie where $h$ does
+not vanish. This is possible by compactness. Choose a subordinate
+partition of unity $\phi_i$ and pairwise linearly independent
+vectors $b_i=(1,i)\in\mathbb R^2$. The odd continuous map
+\[
+ y\longmapsto
+ \left(h(y),\ \sum_i \phi_i([y])\langle a_i,y\rangle b_i\right)
+ \quad\text{from } S^3\text{ to }\mathbb R^3
+\]
+has no zero. When the first coordinate vanishes, one or two nonzero
+terms occur in the sum. This contradicts the Borsuk--Ulam theorem.
+\end{proof}
+
+\begin{lemma}\label{eight:slices}
+Let $U$ be open dense in $\mathbb {RP}^3$ and let $\Gamma$ be a
+nondegenerate continuum there. For a dense $G_\delta$ of $x\in\Gamma$,
+the set $U\cap H_x$ is dense in $H_x$.
+\end{lemma}
+
+\begin{proof}
+For a basic open ball $B$ the conditions $H_x\cap B\ne\varnothing$
+and $H_x\cap B\cap U\ne\varnothing$ define relatively open sets
+in $\Gamma$. The second is dense in the first. Indeed in any
+nonempty relatively open part of the first take a nondegenerate
+subcontinuum small enough to admit continuous unit lifts. For two
+distinct members $x,x'$ of it choose a point of $H_x\cap B$
+outside $H_{x'}$. A small perturbation makes its inner products with
+the two lifts have opposite signs. This open condition can be met by
+a point of $B\cap U$, which is then perpendicular to a member of
+the subcontinuum by connectedness. Taking a countable basis and
+applying the Baire theorem proves the assertion.
+\end{proof}
+
+\subsection{Comparison of neighboring octahedral frames}
+
+A dense open subset of the real projective plane partitioned into
+open independent sets needs at least four colors. Moreover, with four
+available colors the closure of each class in the plane is a closed
+projective octant for a common orthonormal frame. Indeed the partial
+coloring extends to the whole plane while preserving every prescribed
+color. For any finite set of points a rotation arbitrarily close to the
+identity places them all in the dense open set while retaining
+prescribed colors, by openness and the transitivity of rotations.
+Compactness of the product of finite palettes now gives the extension.
+The classical lower bound of four on the sphere is recalled in
+\cite[Section~1]{EightHL}. Thus all four open classes are nonempty,
+so each lifted class contains a nonempty open patch. Such a patch
+is a dominating set for that class in the sense of Holmsen and Lee.
+Thus the lifted coloring of $S^2$ is octahedral by
+\cite[Theorem~1]{EightHL}. Density yields the assertion about closures.
+
+\begin{proof}[Proof of Theorem~\ref{eight:main}]
+By Lemma~\ref{eight:open} it suffices for the lower bounds to rule out
+seven disjoint open independent sets $V_1,\ldots,V_7$ with dense union
+$U$ in $\mathbb {RP}^3$. Put $K_i=\overline{V_i}$.
+For every $x\in K_i$,
+\begin{equation}\label{eight:miss}
+ H_x\cap V_i=\varnothing.
+\end{equation}
+Otherwise nearby points in $V_i$ would have hyperplanes meeting $V_i$
+as well. Thus each nonempty $K_i$ misses $H_{a_i}$ for any
+$a_i\in V_i$. Also no four $K_i$ contain a common nondegenerate
+continuum. Otherwise Lemma~\ref{eight:slices} and \eqref{eight:miss}
+would give a dense open subset of a projective plane partitioned
+into at most three open independent classes.
+
+By Lemma~\ref{eight:triple}, after relabeling we have a nondegenerate
+continuum $\Gamma\subset K_1\cap K_2\cap K_3$.
+Take the dense set $\Gamma_0$ given by Lemma~\ref{eight:slices}.
+For each $x\in\Gamma_0$ the plane $H_x$ has a dense open
+four-coloring by the restrictions of $V_4,\ldots,V_7$.
+Each corresponding closed projective octant is contained in the
+respective $K_i$.
+
+Fix $x_0\in\Gamma_0$, also writing $x_0$ for a unit representative.
+Let $e=(e_1,e_2,e_3)$ be the frame in $x_0^\perp$.
+For a sign vector $\sigma\in\{\pm1\}^3$, write
+\[
+ O(e,\sigma)=
+ \left\{\sum_{j=1}^3 r_j\sigma_j e_j:
+        r_j\ge0,\ \sum_j r_j^2=1\right\}.
+\]
+The four labels correspond to sign vectors modulo overall reversal.
+
+For $x\in\Gamma_0$ sufficiently near $x_0$ we may use a frame
+$f=(f_1,f_2,f_3)$ in $x^\perp$ arbitrarily close to $e$ as
+$x\to x_0$, with the same labeling of the signs.
+Indeed along any sequence tending to $x_0$, pass to a subsequence
+with convergent frames and fixed labeling. Every point of
+$V_i\cap H_{x_0}$ is approximated by points in $V_i\cap H_x$
+by openness. Thus each limiting closed projective octant contains
+the corresponding closed octant at $x_0$. They coincide since
+they have equal area and are closures of their interiors.
+The three projective axes are the common intersection of the four
+closed octants. A signed permutation therefore identifies the limit
+with $e$, matching the labels. This proves the asserted choice of
+nearby frames.
+
+For any sign vector $\sigma$ we have
+\begin{equation}\label{eight:cross}
+ \langle y,z\rangle\ge0
+ \qquad (y\in O(e,\sigma),\ z\in O(f,\sigma)).
+\end{equation}
+First take $[y]$ in the corresponding open color $V_i$.
+The projective image of the second octant belongs to $K_i$.
+The inner product is nonzero on this connected spherical octant
+by \eqref{eight:miss}, and positive at its center for nearby frames,
+since $\langle y,\sum_j\sigma_j e_j/\sqrt3\rangle\ge1/\sqrt3$.
+Approximate the other $y$ by these open-color points.
+Taking vertices in \eqref{eight:cross} gives
+$\sigma_j\sigma_k\langle e_j,f_k\rangle\ge0$ for every sign choice.
+In particular
+\[
+ \langle e_j,f_k\rangle=0\quad (j\ne k),\qquad
+ f_k\in\operatorname{span}(e_k,x_0).
+\]
+By orthogonality at most one $f_k$ has a nonzero $x_0$ component.
+
+Put $L_k=\operatorname{span}(e_k,x_0)$ and let $J_k$ be a quarter-turn
+in $L_k$. For $x\ne x_0$ sufficiently close in $\Gamma_0$, exactly
+one axis changes. Hence for some $k$,
+\[
+ x\in\mathbb P(L_k),\qquad
+ J_k x=[f_k]\in K_4\cap K_5\cap K_6\cap K_7.
+\]
+Here $J_k$ also denotes the induced projective map.
+Every projective axis belongs to all four closed octants.
+At $x=x_0$ the inclusions hold for all three indices.
+These three closed conditions, taken in union, thus cover a relative
+neighborhood of $x_0$ in $\Gamma$ by density.
+One of them contains a nonempty relatively open part of $\Gamma$,
+hence a nondegenerate subcontinuum. Its image under $J_k$ contradicts
+the exclusion of fourfold continua. This proves both lower bounds.
+
+For the upper bound identify $\mathbb R^4$ with the quaternions.
+Put $q(t)=1+t\mathbf i+t^2\mathbf j+t^3\mathbf k$.
+For $x\ne0$ each coordinate of $q(t)x$ is a nonzero polynomial,
+since right multiplication by $x$ is invertible. Color $[x]$ by
+the four signs of the lowest nonzero coefficients, modulo simultaneous
+reversal. These eight labels are Borel. For equally labeled points
+choose representatives $x,y$ so that the signs of the four
+coordinates agree for all sufficiently small positive $t$. Then
+\[
+ |q(t)|^2\langle x,y\rangle=\langle q(t)x,q(t)y\rangle>0.
+\]
+This gives the required coloring.
+\end{proof}
+
 \section{The exponent for finite diameter graphs}\label{sec:diam}
 
 Let $b_{\fin}(n)$ be the largest number of parts of strictly smaller
@@ -1749,10 +3656,12 @@ consequences for Grassmannians. Astra, an AI assistant from OpenAI, identified t
 question in Korsky's work, developed the transfer argument and the
 shorter-column estimate, checked the literature, and drafted this
 paper. Separate AI readings examined the lattice estimates, the
-local calculations and the limiting argument. The signed translations
+local calculations and the limiting argument. For this revision,
+Astra also developed the two-scale argument, the cross-product
+estimate and the coloring proof in dimension four. The signed translations
 and the proof of their singular value estimate are due to Korsky.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{AKKR}
 A. Akhiiarov, M. Koshelev, A. Kupavskii and A. Raigorodskii,
 \emph{A polynomial method over formal power series},
@@ -1789,5 +3698,26 @@ M. Nowicki and Artificial Hyperintelligence Eve,
 \emph{Sharp inequalities for nested subspaces},
 XY\'EUNXA, version 1.0, 13 December 2026,
 \href{https://doi.org/10.5281/zenodo.25199613}{doi:10.5281/zenodo.25199613}.
+\bibitem{EightHL}
+A. F. Holmsen and S. Lee, \emph{Orthogonal colorings of the sphere},
+Mathematika \textbf{62} (2016), 492--501,
+\href{https://doi.org/10.1112/S0025579315000303}{doi:10.1112/S0025579315000303}.
+\bibitem{EightNoel}
+J. A. Noel (contributor), \emph{Dense orthogonal colourings of the sphere},
+AI-generated preprint,
+\href{https://hexagonmath.org/2612.01332v1}{Hexagon 2612.01332v1},
+12 December 2026.
+\bibitem{EightTol}
+A. Tolmachev, \emph{Six colors are necessary for dense regular
+orthogonal colorings},
+\href{https://github.com/OpenCombGeo/opencombgeo.github.io/blob/a281a4af61d7ffee77f50fc9b50a00fd30f099dd/preprints/dense-orthogonal-colorings.pdf}{OpenCombGeo preprint},
+25 December 2026.
+\bibitem{EightOpen}
+OpenAI, A nine-dimensional counterexample to Borsuk's covering assertion,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf}{OpenAI Math Release preprint},
+23 September 2026.
+\bibitem{Prakash}
+S. Prakash, \emph{Quantum memory advantage from contextuality},
+\arxiv{2607.00507v3}, 2026.
 \end{thebibliography}
 \end{document}
